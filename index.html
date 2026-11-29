@@ -276,13 +276,11 @@
       </div>
     </div>
     
-    <!-- 🔥 ЭКРАН УСПЕШНОГО ОФОРМЛЕНИЯ ЗАКАЗА -->
     <div class="payment-success" id="payment-success">
       <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h2 class="success-title">Заказ оформлен!</h2>
       <p class="success-desc">Ваш заказ принят в обработку. После подтверждения оплаты менеджером вы получите уведомление в Telegram.</p>
       
-      <!-- 🔥 НОВАЯ КНОПКА "Написать менеджеру" -->
       <button class="btn-contact" id="success-contact-manager-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         Написать менеджеру
@@ -390,7 +388,7 @@ const STORE_CONFIG = {
     adminChatId: "1976578731",
     adminId: 1976578731,
     managerId: 1976578731,
-    managerName: "Менеджер"
+    managerPhone: "+79094193780" // 🔥 Добавлен номер для надежной ссылки
   },
   sheets: {
     sheetId: "1pCBrOz11KUBazapzloKnnuRIR4WMw8mIHCdxUniugP4",
@@ -767,7 +765,7 @@ function renderOrderDetail(order) {
     clientButtonHTML;
   
   document.getElementById("back-to-orders-btn").addEventListener("click", () => switchScreen("orders"));
-  document.getElementById("contact-manager-btn").addEventListener("click", () => openUserChat(MANAGER_ID));
+  document.getElementById("contact-manager-btn").addEventListener("click", () => openUserChat(MANAGER_ID, STORE_CONFIG.telegram.managerPhone));
   
   const clientBtn = document.getElementById("contact-client-btn");
   if (clientBtn) {
@@ -775,16 +773,25 @@ function renderOrderDetail(order) {
   }
 }
 
-function openUserChat(userId) {
+// 🔥 ИСПРАВЛЕННАЯ ФУНКЦИЯ ОТКРЫТИЯ ЧАТА (ИСПОЛЬЗУЕТ https://t.me/+7... ВМЕСТО tg://)
+function openUserChat(userId, phone) {
   const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg && tg.openTelegramLink) {
-    tg.openTelegramLink('tg://user?id=' + userId);
+  // Форматируем номер телефона для ссылки (убираем пробелы и дефисы)
+  const cleanPhone = phone ? phone.replace(/[^0-9+]/g, '') : null;
+  
+  // Используем https://t.me/+7... как самый надежный способ открыть чат в Mini App
+  const link = cleanPhone ? `https://t.me/${cleanPhone}` : `tg://user?id=${userId}`;
+  
+  if (tg && typeof tg.openTelegramLink === 'function') {
+    tg.openTelegramLink(link);
   } else {
-    window.open('https://t.me/' + userId, '_blank');
+    window.open(link, '_blank');
   }
 }
 
-function openManagerChat() { openUserChat(MANAGER_ID); }
+function openManagerChat() { 
+  openUserChat(MANAGER_ID, STORE_CONFIG.telegram.managerPhone); 
+}
 
 function openDetail(id) {
   const p = products.find(x => x.id === id);
@@ -935,8 +942,6 @@ document.getElementById("confirm-payment-btn").addEventListener("click", async (
 });
 
 document.getElementById("payment-contact-manager-btn").addEventListener("click", openManagerChat);
-
-// 🔥 НОВЫЙ ОБРАБОТЧИК: КНОПКА "Написать менеджеру" НА ЭКРАНЕ УСПЕХА
 document.getElementById("success-contact-manager-btn").addEventListener("click", openManagerChat);
 
 document.getElementById("cancel-payment-btn").addEventListener("click", () => { if (confirm("Отменить заказ?")) { currentOrder = null; switchScreen("catalog"); } });
