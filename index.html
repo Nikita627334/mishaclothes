@@ -187,24 +187,15 @@
   .btn-contact { width: 100%; padding: 14px; border-radius: 12px; background: var(--accent); color: #fff; border: none; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; }
   .btn-contact:active { opacity: 0.85; }
   .btn-contact svg { width: 20px; height: 20px; }
-  
-  /* Стили для FAQ (Популярные вопросы) */
+  .btn-contact-secondary { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); margin-top: 10px; }
   .faq-section { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
   .faq-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: var(--text); }
   .faq-item { border-bottom: 1px solid var(--border); }
-  .faq-question {
-    width: 100%; text-align: left; background: none; border: none;
-    padding: 12px 0; font-size: 14px; font-weight: 600; color: var(--text);
-    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-  }
+  .faq-question { width: 100%; text-align: left; background: none; border: none; padding: 12px 0; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit; }
   .faq-question::after { content: '+'; font-size: 18px; color: var(--accent); font-weight: 400; }
   .faq-question.active::after { content: '−'; }
-  .faq-answer {
-    max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
-    font-size: 13px; color: var(--text-muted); line-height: 1.5;
-  }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
   .faq-answer.open { max-height: 200px; padding-bottom: 12px; }
-
   ::-webkit-scrollbar { width: 0; height: 0; }
 </style>
 </head>
@@ -270,12 +261,10 @@
           <div class="receipt-id-value" id="receipt-order-id">—</div>
         </div>
       </div>
-      
       <button class="btn-contact" id="payment-contact-manager-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         Есть вопросы? Написать менеджеру
       </button>
-
       <div class="payment-actions">
         <button class="payment-btn payment-btn-primary" id="confirm-payment-btn">Я оплатил</button>
         <button class="payment-btn payment-btn-secondary" id="cancel-payment-btn">Отменить заказ</button>
@@ -299,22 +288,14 @@
     <div class="modal-body">
       <div class="form-group"><label class="form-label">Товар</label><input id="order-product" class="form-input readonly-input" readonly /></div>
       <div class="form-group"><label class="form-label">Размер</label><input id="order-size" class="form-input readonly-input" readonly /></div>
-      
-      <!-- Пункт 4: ФИО заменено на Имя -->
       <div class="form-group"><label class="form-label">Имя</label><input id="order-name" class="form-input" type="text" placeholder="Иван" /></div>
-      
       <div class="form-group"><label class="form-label" id="phone-label">Номер телефона</label><input id="order-phone" class="form-input" type="tel" placeholder="+7 (___) ___-__-__" /></div>
-      
-      <!-- Пункт 6: Адрес пункта выдачи Ozon -->
       <div class="form-group"><label class="form-label" id="address-label">Адрес пункта выдачи Ozon</label><input id="order-address" class="form-input" type="text" placeholder="г. Москва, ул. Примерная, д. 1" /></div>
-      
       <div class="summary">
         <div class="summary-row"><span>Товар</span><span id="sum-product">0 ₽</span></div>
         <div class="summary-row"><span id="delivery-label">Доставка</span><span id="delivery-cost-display">0 ₽</span></div>
         <div class="summary-row total"><span>Итого</span><span id="sum-total">0 ₽</span></div>
       </div>
-
-      <!-- Пункт 5: Блок Популярные вопросы (FAQ) -->
       <div class="faq-section">
         <div class="faq-title">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -333,7 +314,6 @@
           <div class="faq-answer">Вы можете нажать кнопку "Написать менеджеру" на странице товара или в деталях вашего заказа.</div>
         </div>
       </div>
-
       <button class="btn-full" id="order-submit" style="margin-top: 20px;">Перейти к оплате</button>
     </div>
   </div>
@@ -392,7 +372,6 @@ const STORE_CONFIG = {
   subtitle: "Наличие",
   accentColor: "#5A000A",
   logoUrl: "https://sun9-7.vkuserphoto.ru/s/v1/ig2/mzGo7cvc7exXuP8rmQYi3SJAJ5ZCxHY4T85F-kRL9xi0tN-Z0089HiQtFFEO4AINHBACWyRoJM2nM19ju3yJzvV7.jpg?as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&cs=640x0&from=bu&quality=95",
-  
   payment: {
     cardNumber: "+7 928 770-40-35",
     cardLabel: "Номер телефона",
@@ -401,7 +380,6 @@ const STORE_CONFIG = {
     deliveryCost: 400,
     deliveryLabel: "Доставка"
   },
-  
   telegram: {
     botToken: "9123057059:AAGw-P8S06gLudc2A6zbZ6UzE9KReUxroH4",
     adminChatId: "1976578731",
@@ -409,12 +387,10 @@ const STORE_CONFIG = {
     managerId: 1976578731,
     managerName: "Менеджер"
   },
-  
   sheets: {
     sheetId: "1pCBrOz11KUBazapzloKnnuRIR4WMw8mIHCdxUniugP4",
     gasWebAppUrl: "https://script.google.com/macros/s/AKfycbznyGbnLJG9SSe2C5qYpZ866nIDpayyE5qt0jvcuRyyMYLwBbM7FSkuYV8FjGYMEC-x/exec"
   },
-  
   texts: {
     paymentTitle: "Оплата заказа",
     paymentSubtitle: "Переведите сумму по реквизитам ниже",
@@ -426,7 +402,6 @@ const STORE_CONFIG = {
     catalogTab: "Наличие",
     searchPlaceholder: "Поиск по названию"
   },
-  
   fallbackProducts: [
     { id: 1, name: "Кроссовки Urban Runner", category: "Обувь", price: 8900, sizes: ["39","40","41","42","43","44"], description: "Легкие кроссовки для города.", imageUrl: "", status: "В наличии", color: "#c9a88a" },
     { id: 2, name: "Куртка Winter Parka", category: "Куртки", price: 14500, sizes: ["S","M","L","XL"], description: "Теплая зимняя куртка.", imageUrl: "", status: "В наличии", color: "#2c3e50" }
@@ -434,6 +409,10 @@ const STORE_CONFIG = {
 };
 
 const STORAGE_PREFIX = "mishani_";
+
+// Глобальная переменная для хранения данных текущего пользователя Telegram
+let currentUser = null;
+let isAdmin = false;
 
 function applyStoreConfig() {
   document.title = STORE_CONFIG.name + " " + STORE_CONFIG.subtitle;
@@ -600,11 +579,9 @@ function sizesTagsHTML(sizes, max) {
 
 function heartSVG() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'; }
 
-// Пункт 2: Категории из Google Таблицы
 function fillCategories() {
   const sel = document.getElementById("category-select"); 
   const current = state.category;
-  // Собираем уникальные категории, фильтруем пустые и сортируем
   const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort();
   sel.innerHTML = '<option value="all">Все категории</option>' + cats.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("");
   if (cats.includes(current)) sel.value = current; else sel.value = "all";
@@ -702,6 +679,16 @@ function openOrderDetail(orderId) {
 
 function renderOrderDetail(order) {
   const container = document.getElementById("order-detail-content");
+  
+  // Кнопка "Написать клиенту" видна только админу
+  let clientButtonHTML = '';
+  if (isAdmin && order.telegramId) {
+    clientButtonHTML = '<button class="btn-contact btn-contact-secondary" id="contact-client-btn" data-client-id="' + escapeHtml(order.telegramId) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+      '💬 Написать клиенту' +
+    '</button>';
+  }
+  
   container.innerHTML = 
     '<div class="detail-header"><button class="back-btn" id="back-to-orders-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg> Назад к заказам</button></div>' +
     '<h1 class="detail-title">Заказ №' + escapeHtml(order.id) + '</h1>' +
@@ -718,21 +705,34 @@ function renderOrderDetail(order) {
     '<button class="btn-contact" id="contact-manager-btn">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
       'Написать менеджеру в Telegram' +
-    '</button>';
+    '</button>' +
+    clientButtonHTML;
   
   document.getElementById("back-to-orders-btn").addEventListener("click", () => switchScreen("orders"));
-  document.getElementById("contact-manager-btn").addEventListener("click", openManagerChat);
+  document.getElementById("contact-manager-btn").addEventListener("click", () => openUserChat(MANAGER_ID));
+  
+  // Обработчик кнопки "Написать клиенту" (только для админа)
+  const clientBtn = document.getElementById("contact-client-btn");
+  if (clientBtn) {
+    clientBtn.addEventListener("click", () => {
+      const clientId = clientBtn.dataset.clientId;
+      openUserChat(clientId);
+    });
+  }
 }
 
-// Пункт 1: Исправлена функция открытия чата с менеджером
-function openManagerChat() {
+// Универсальная функция открытия чата с любым пользователем по ID
+function openUserChat(userId) {
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg && tg.openTelegramLink) {
-    // Используем правильный протокол tg://user?id= для числовых ID
-    tg.openTelegramLink('tg://user?id=' + MANAGER_ID);
+    tg.openTelegramLink('tg://user?id=' + userId);
   } else {
-    alert("Откройте этот раздел в Telegram, чтобы написать менеджеру.");
+    window.open('https://t.me/' + userId, '_blank');
   }
+}
+
+function openManagerChat() {
+  openUserChat(MANAGER_ID);
 }
 
 function openDetail(id) {
@@ -766,7 +766,6 @@ function renderDetail() {
     sizesHTML = '<div class="sizes-label">Размер</div><div class="sizes"><span class="size-chip active" style="cursor: default;">' + escapeHtml(p.sizes[0]) + '</span></div>';
   }
 
-  // Пункт 3: Добавлена кнопка менеджера в карточку товара
   container.innerHTML = 
     '<div class="detail-header"><button class="back-btn" id="back-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg> Назад</button></div>' +
     '<div class="detail-img">' + productImageHTML(p) + statusBadgeHTML(p.status) + '</div>' +
@@ -783,8 +782,6 @@ function renderDetail() {
     '</div>';
 
   document.getElementById("back-btn").addEventListener("click", () => switchScreen("catalog"));
-  
-  // Пункт 3: Обработчик кнопки менеджера в карточке
   document.getElementById("contact-manager-detail-btn").addEventListener("click", openManagerChat);
 
   if (hasMultipleSizes) {
@@ -797,7 +794,6 @@ function renderDetail() {
     });
   }
 
-  document.getElementById("fav-btn") && document.getElementById("fav-btn").addEventListener("click", () => { toggleFavorite(p.id); renderDetail(); renderCatalog(); renderFavorites(); });
   document.getElementById("order-btn").addEventListener("click", () => {
     if (!isAvailable) return;
     if (hasMultipleSizes && !state.selectedSize) {
@@ -829,11 +825,21 @@ document.getElementById("order-submit").addEventListener("click", () => {
   const address = document.getElementById("order-address").value.trim();
   if (!name || !phone || !address) { alert("Пожалуйста, заполните все поля"); return; }
   const p = products.find(x => x.id === state.detailId); if (!p) return;
+  
+  // Добавляем данные пользователя Telegram в заказ
   currentOrder = { 
     id: Date.now().toString().slice(-6), 
     date: new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" }), 
-    product: p.name, size: state.selectedSize, total: p.price + DELIVERY, 
-    status: "Ожидает оплаты", name, phone, address 
+    product: p.name, 
+    size: state.selectedSize, 
+    total: p.price + DELIVERY, 
+    status: "Ожидает оплаты", 
+    name, 
+    phone, 
+    address,
+    // Новые поля для связи с клиентом
+    telegramId: currentUser ? currentUser.id : null,
+    username: currentUser ? currentUser.username : null
   };
   closeOrderModal(); openPaymentScreen();
 });
@@ -916,8 +922,7 @@ const adminAddForm = document.getElementById("admin-add-form");
 const adminProductList = document.getElementById("admin-product-list");
 
 function initAdminPanel() {
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id === ADMIN_ID) {
+  if (isAdmin) {
     adminBtn.style.display = "flex";
   }
 }
@@ -947,7 +952,7 @@ function renderAdminProductList() {
         });
         
         if (!response.ok) {
-          throw new Error("HTTP " + response.status + ". Проверьте, что в Apps Script сделано 'Новое развертывание'");
+          throw new Error("HTTP " + response.status);
         }
         
         const result = await response.json();
@@ -958,7 +963,7 @@ function renderAdminProductList() {
           alert("Ошибка: " + result.message); 
         }
       } catch (err) { 
-        alert("Ошибка сети: " + err.message + "\n\n💡 Совет: Убедитесь, что в Google Apps Script нажато 'Начать развертывание' -> 'Новая версия' после изменения ID таблицы.");
+        alert("Ошибка сети: " + err.message + "\n\n💡 Совет: Убедитесь, что в Google Apps Script нажато 'Начать развертывание' -> 'Новая версия'.");
       } finally { 
         btn.disabled = false; 
         btn.textContent = "Скрыть"; 
@@ -1003,13 +1008,27 @@ adminAddForm.addEventListener("submit", async (e) => {
 });
 
 // =========================================================
-// ИНИЦИАЛИЗАЦИЯ TELEGRAM И FAQ
+// ИНИЦИАЛИЗАЦИЯ TELEGRAM И ПОЛЬЗОВАТЕЛЯ
 // =========================================================
 (function initTG() {
   try {
-    const tg = window.Telegram && window.Telegram.WebApp; if (!tg) return;
-    tg.ready(); tg.expand(); 
+    const tg = window.Telegram && window.Telegram.WebApp; 
+    if (!tg) return;
+    tg.ready(); 
+    tg.expand(); 
     if (tg.enableVerticalSwipes) tg.enableVerticalSwipes();
+    
+    // 🔥 СОХРАНЯЕМ ДАННЫЕ ПОЛЬЗОВАТЕЛЯ
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      currentUser = tg.initDataUnsafe.user;
+      console.log("Пользователь Telegram:", currentUser);
+      
+      // Проверяем, является ли пользователь админом
+      if (currentUser.id === ADMIN_ID) {
+        isAdmin = true;
+      }
+    }
+    
     const root = document.documentElement;
     if (tg.backgroundColor) root.style.setProperty("--bg", tg.backgroundColor);
     if (tg.textColor) root.style.setProperty("--text", tg.textColor);
@@ -1026,7 +1045,7 @@ adminAddForm.addEventListener("submit", async (e) => {
   initAdminPanel();
 })();
 
-// Пункт 5: Логика аккордеона для FAQ
+// FAQ аккордеон
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.faq-question').forEach(q => {
     q.addEventListener('click', () => {
