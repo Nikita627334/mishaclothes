@@ -12,7 +12,7 @@
   :root {
     --bg: #ffffff; --surface: #ffffff; --text: #1a1a1a; --text-muted: #7a7a7a;
     --border: #ececec; --accent: #5A000A; --accent-hover: #3f0007; --danger: #c0392b;
-    --success: #2e7d32; --badge-bg: #f2f2f2; --badge-text: #555;
+    --success: #2e7d32; --warning: #f57c00; --badge-bg: #f2f2f2; --badge-text: #555;
     --shadow: 0 2px 10px rgba(0,0,0,0.04); --radius: 14px; --nav-height: 64px;
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -89,7 +89,9 @@
   .order-title { font-weight: 600; font-size: 15px; }
   .order-date { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
   .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); font-size: 12px; font-weight: 500; white-space: nowrap; }
-  .badge.cancelled { color: var(--danger); }
+  .badge.cancelled { background: rgba(192, 57, 43, 0.1); color: var(--danger); }
+  .badge.confirmed { background: rgba(46, 125, 50, 0.1); color: var(--success); }
+  .badge.pending { background: rgba(245, 124, 0, 0.1); color: var(--warning); }
   .badge.processing { background: rgba(46, 125, 50, 0.1); color: var(--success); }
   .order-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
   .order-total { font-weight: 600; }
@@ -196,6 +198,9 @@
   .faq-question.active::after { content: '−'; }
   .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
   .faq-answer.open { max-height: 200px; padding-bottom: 12px; }
+  .refresh-statuses-btn { background: var(--badge-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .refresh-statuses-btn:active { background: var(--border); }
+  .refresh-statuses-btn svg { width: 14px; height: 14px; }
   ::-webkit-scrollbar { width: 0; height: 0; }
 </style>
 </head>
@@ -273,7 +278,7 @@
     <div class="payment-success" id="payment-success">
       <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h2 class="success-title">Заказ оформлен!</h2>
-      <p class="success-desc">Ваш заказ принят в обработку. Мы свяжемся с вами в ближайшее время для подтверждения.</p>
+      <p class="success-desc">Ваш заказ принят в обработку. После подтверждения оплаты менеджером вы получите уведомление в Telegram.</p>
       <button class="payment-btn payment-btn-primary" id="back-to-catalog-btn">Вернуться в каталог</button>
     </div>
   </div>
@@ -301,18 +306,9 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           Популярные вопросы
         </div>
-        <div class="faq-item">
-          <button class="faq-question">Как получить товар?</button>
-          <div class="faq-answer">После подтверждения оплаты мы оформим доставку через Ozon. Вам придет уведомление с кодом для получения в выбранном пункте выдачи.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Сколько стоит доставка?</button>
-          <div class="faq-answer">Стоимость доставки фиксированная и составляет 400 ₽, она уже включена в итоговую сумму заказа.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">Как связаться с менеджером?</button>
-          <div class="faq-answer">Вы можете нажать кнопку "Написать менеджеру" на странице товара или в деталях вашего заказа.</div>
-        </div>
+        <div class="faq-item"><button class="faq-question">Как получить товар?</button><div class="faq-answer">После подтверждения оплаты мы оформим доставку через Ozon. Вам придет уведомление с кодом для получения в выбранном пункте выдачи.</div></div>
+        <div class="faq-item"><button class="faq-question">Сколько стоит доставка?</button><div class="faq-answer">Стоимость доставки фиксированная и составляет 400 ₽, она уже включена в итоговую сумму заказа.</div></div>
+        <div class="faq-item"><button class="faq-question">Как связаться с менеджером?</button><div class="faq-answer">Вы можете нажать кнопку "Написать менеджеру" на странице товара или в деталях вашего заказа.</div></div>
       </div>
       <button class="btn-full" id="order-submit" style="margin-top: 20px;">Перейти к оплате</button>
     </div>
@@ -398,7 +394,7 @@ const STORE_CONFIG = {
     phonePlaceholder: "+7 (___) ___-__-__",
     addressLabel: "Адрес пункта выдачи Ozon",
     addressPlaceholder: "г. Москва, ул. Примерная, д. 1",
-    receiptDescription: "После оплаты, пожалуйста, <b>отправьте фото чека нашему менеджеру в Telegram</b>, указав ID вашего заказа для быстрого подтверждения.",
+    receiptDescription: "После оплаты, пожалуйста, <b>отправьте фото чека нашему менеджеру в Telegram</b>, указав ID вашего заказа. После подтверждения оплаты менеджером товар будет отправлен.",
     catalogTab: "Наличие",
     searchPlaceholder: "Поиск по названию"
   },
@@ -410,7 +406,6 @@ const STORE_CONFIG = {
 
 const STORAGE_PREFIX = "mishani_";
 
-// Глобальная переменная для хранения данных текущего пользователя Telegram
 let currentUser = null;
 let isAdmin = false;
 
@@ -484,6 +479,16 @@ function findIdx(headers, variants) {
 function formatPrice(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽"; }
 function escapeHtml(s) { return (s || "").toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+// Определяем класс бейджа по статусу
+function getStatusBadgeClass(status) {
+  if (!status) return 'processing';
+  const s = status.toLowerCase();
+  if (s.includes("принят") || s.includes("подтвержд")) return 'confirmed';
+  if (s.includes("отмен")) return 'cancelled';
+  if (s.includes("ожидает")) return 'pending';
+  return 'processing';
+}
+
 function getFavorites() { try { return JSON.parse(localStorage.getItem(STORAGE_PREFIX + "favorites") || "[]"); } catch { return []; } }
 function setFavorites(arr) { localStorage.setItem(STORAGE_PREFIX + "favorites", JSON.stringify(arr)); }
 function isFavorite(id) { return getFavorites().includes(id); }
@@ -495,6 +500,9 @@ function toggleFavorite(id) {
 function getOrders() { try { return JSON.parse(localStorage.getItem(STORAGE_PREFIX + "orders") || "[]"); } catch { return []; } }
 function saveOrder(order) {
   const orders = getOrders(); orders.unshift(order);
+  localStorage.setItem(STORAGE_PREFIX + "orders", JSON.stringify(orders));
+}
+function updateOrders(orders) {
   localStorage.setItem(STORAGE_PREFIX + "orders", JSON.stringify(orders));
 }
 
@@ -648,16 +656,35 @@ function renderOrders() {
     list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><h3>Заказов пока нет</h3><p>Ваши оформленные заказы появятся здесь</p></div>';
     return;
   }
-  list.innerHTML = '<div class="orders-list">' + orders.map(o => 
-    '<div class="order-card" data-order-id="' + escapeHtml(o.id) + '"><div class="order-top"><div><div class="order-title">Заказ №' + escapeHtml(o.id) + '</div><div class="order-date">' + escapeHtml(o.date) + '</div></div>' +
-    '<span class="badge ' + (o.status === 'Отменён' ? 'cancelled' : 'processing') + '">' + escapeHtml(o.status) + '</span></div>' +
+  
+  // Кнопка обновления статусов
+  let refreshBtnHTML = '<button class="refresh-statuses-btn" id="refresh-statuses-btn">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>' +
+    'Обновить статусы заказов</button>';
+  
+  list.innerHTML = refreshBtnHTML + '<div class="orders-list">' + orders.map(o => {
+    const badgeClass = getStatusBadgeClass(o.status);
+    return '<div class="order-card" data-order-id="' + escapeHtml(o.id) + '"><div class="order-top"><div><div class="order-title">Заказ №' + escapeHtml(o.id) + '</div><div class="order-date">' + escapeHtml(o.date) + '</div></div>' +
+    '<span class="badge ' + badgeClass + '">' + escapeHtml(o.status) + '</span></div>' +
     '<div style="font-size:14px;color:var(--text-muted);">' + escapeHtml(o.product) + ' · размер ' + escapeHtml(o.size) + '</div>' +
-    '<div class="order-bottom"><div class="order-total">' + formatPrice(o.total) + '</div><button class="btn-link" data-order-id="' + escapeHtml(o.id) + '">Подробнее</button></div></div>'
-  ).join("") + '</div>';
+    '<div class="order-bottom"><div class="order-total">' + formatPrice(o.total) + '</div><button class="btn-link" data-order-id="' + escapeHtml(o.id) + '">Подробнее</button></div></div>';
+  }).join("") + '</div>';
+  
+  // Обработчик кнопки обновления статусов
+  const refreshBtn = document.getElementById("refresh-statuses-btn");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", async () => {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "Обновление...";
+      await refreshOrderStatuses();
+      refreshBtn.disabled = false;
+      refreshBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Обновить статусы заказов';
+    });
+  }
   
   list.querySelectorAll(".order-card").forEach(card => {
     card.addEventListener("click", (e) => {
-      if (e.target.closest(".btn-link")) return;
+      if (e.target.closest(".btn-link") || e.target.closest(".refresh-statuses-btn")) return;
       openOrderDetail(card.dataset.orderId);
     });
   });
@@ -667,6 +694,37 @@ function renderOrders() {
       openOrderDetail(btn.dataset.orderId);
     });
   });
+}
+
+// 🔥 АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ СТАТУСОВ ЗАКАЗОВ
+async function refreshOrderStatuses() {
+  if (!currentUser || !currentUser.id) return;
+  
+  try {
+    const url = GAS_WEB_APP_URL + "?action=get_statuses&clientId=" + currentUser.id;
+    const response = await fetch(url);
+    const result = await response.json();
+    
+    if (result.result === "success" && result.statuses) {
+      const orders = getOrders();
+      let changed = false;
+      
+      orders.forEach(order => {
+        if (result.statuses[order.id] && result.statuses[order.id] !== order.status) {
+          order.status = result.statuses[order.id];
+          changed = true;
+        }
+      });
+      
+      if (changed) {
+        updateOrders(orders);
+        if (state.screen === "orders") renderOrders();
+        console.log("✅ Статусы заказов обновлены");
+      }
+    }
+  } catch (err) {
+    console.error("Failed to refresh statuses:", err);
+  }
 }
 
 function openOrderDetail(orderId) {
@@ -679,8 +737,8 @@ function openOrderDetail(orderId) {
 
 function renderOrderDetail(order) {
   const container = document.getElementById("order-detail-content");
+  const badgeClass = getStatusBadgeClass(order.status);
   
-  // Кнопка "Написать клиенту" видна только админу
   let clientButtonHTML = '';
   if (isAdmin && order.telegramId) {
     clientButtonHTML = '<button class="btn-contact btn-contact-secondary" id="contact-client-btn" data-client-id="' + escapeHtml(order.telegramId) + '">' +
@@ -696,7 +754,7 @@ function renderOrderDetail(order) {
       '<div class="order-detail-row"><span class="order-detail-label">📅 Дата</span><span class="order-detail-value">' + escapeHtml(order.date) + '</span></div>' +
       '<div class="order-detail-row"><span class="order-detail-label">📦 Товар</span><span class="order-detail-value">' + escapeHtml(order.product) + '</span></div>' +
       '<div class="order-detail-row"><span class="order-detail-label">📏 Размер</span><span class="order-detail-value">' + escapeHtml(order.size) + '</span></div>' +
-      '<div class="order-detail-row"><span class="order-detail-label">📌 Статус</span><span class="order-detail-value"><span class="badge ' + (order.status === 'Отменён' ? 'cancelled' : 'processing') + '">' + escapeHtml(order.status) + '</span></span></div>' +
+      '<div class="order-detail-row"><span class="order-detail-label">📌 Статус</span><span class="order-detail-value"><span class="badge ' + badgeClass + '">' + escapeHtml(order.status) + '</span></span></div>' +
       '<div class="order-detail-row"><span class="order-detail-label">👤 Имя</span><span class="order-detail-value">' + escapeHtml(order.name) + '</span></div>' +
       '<div class="order-detail-row"><span class="order-detail-label">📱 Телефон</span><span class="order-detail-value">' + escapeHtml(order.phone) + '</span></div>' +
       '<div class="order-detail-row"><span class="order-detail-label">📍 Адрес</span><span class="order-detail-value">' + escapeHtml(order.address) + '</span></div>' +
@@ -711,17 +769,12 @@ function renderOrderDetail(order) {
   document.getElementById("back-to-orders-btn").addEventListener("click", () => switchScreen("orders"));
   document.getElementById("contact-manager-btn").addEventListener("click", () => openUserChat(MANAGER_ID));
   
-  // Обработчик кнопки "Написать клиенту" (только для админа)
   const clientBtn = document.getElementById("contact-client-btn");
   if (clientBtn) {
-    clientBtn.addEventListener("click", () => {
-      const clientId = clientBtn.dataset.clientId;
-      openUserChat(clientId);
-    });
+    clientBtn.addEventListener("click", () => openUserChat(clientBtn.dataset.clientId));
   }
 }
 
-// Универсальная функция открытия чата с любым пользователем по ID
 function openUserChat(userId) {
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg && tg.openTelegramLink) {
@@ -731,9 +784,7 @@ function openUserChat(userId) {
   }
 }
 
-function openManagerChat() {
-  openUserChat(MANAGER_ID);
-}
+function openManagerChat() { openUserChat(MANAGER_ID); }
 
 function openDetail(id) {
   const p = products.find(x => x.id === id);
@@ -826,18 +877,14 @@ document.getElementById("order-submit").addEventListener("click", () => {
   if (!name || !phone || !address) { alert("Пожалуйста, заполните все поля"); return; }
   const p = products.find(x => x.id === state.detailId); if (!p) return;
   
-  // Добавляем данные пользователя Telegram в заказ
   currentOrder = { 
     id: Date.now().toString().slice(-6), 
     date: new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" }), 
     product: p.name, 
     size: state.selectedSize, 
     total: p.price + DELIVERY, 
-    status: "Ожидает оплаты", 
-    name, 
-    phone, 
-    address,
-    // Новые поля для связи с клиентом
+    status: "Ожидает подтверждения оплаты", 
+    name, phone, address,
     telegramId: currentUser ? currentUser.id : null,
     username: currentUser ? currentUser.username : null
   };
@@ -878,16 +925,16 @@ document.getElementById("confirm-payment-btn").addEventListener("click", async (
     const response = await fetch(GAS_WEB_APP_URL, { method: "POST", body: JSON.stringify(currentOrder) });
     const result = await response.json();
     if (result.result !== "success") throw new Error(result.message || "Ошибка сервера");
-    currentOrder.status = "В обработке"; saveOrder(currentOrder); renderOrders(); showPaymentSuccess();
+    saveOrder(currentOrder); renderOrders(); showPaymentSuccess();
   } catch (err) {
-    currentOrder.status = "В обработке (ошибка)"; saveOrder(currentOrder); renderOrders();
+    currentOrder.status = "Ошибка отправки"; 
+    saveOrder(currentOrder); renderOrders();
     alert("⚠️ Заказ сохранен локально, но уведомление не отправлено.\nДетали: " + err.message);
     showPaymentSuccess();
   } finally { btn.disabled = false; btn.textContent = "Я оплатил"; }
 });
 
 document.getElementById("payment-contact-manager-btn").addEventListener("click", openManagerChat);
-
 document.getElementById("cancel-payment-btn").addEventListener("click", () => { if (confirm("Отменить заказ?")) { currentOrder = null; switchScreen("catalog"); } });
 document.getElementById("back-to-catalog-btn").addEventListener("click", () => { currentOrder = null; switchScreen("catalog"); });
 
@@ -901,7 +948,11 @@ function switchScreen(name, updateNav) {
   if (updateNav) document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.screen === name));
   if (name === "catalog") renderCatalog();
   if (name === "favorites") renderFavorites();
-  if (name === "orders") renderOrders();
+  if (name === "orders") {
+    renderOrders();
+    // 🔥 Автоматически обновляем статусы при открытии вкладки "Заказы"
+    refreshOrderStatuses();
+  }
 }
 
 document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => switchScreen(btn.dataset.screen)));
@@ -922,9 +973,7 @@ const adminAddForm = document.getElementById("admin-add-form");
 const adminProductList = document.getElementById("admin-product-list");
 
 function initAdminPanel() {
-  if (isAdmin) {
-    adminBtn.style.display = "flex";
-  }
+  if (isAdmin) adminBtn.style.display = "flex";
 }
 
 adminBtn.addEventListener("click", () => { adminModalOverlay.classList.add("active"); renderAdminProductList(); });
@@ -944,30 +993,14 @@ function renderAdminProductList() {
       if (!confirm("Скрыть этот товар из каталога?")) return;
       const id = btn.dataset.id;
       btn.disabled = true; btn.textContent = "...";
-      
       try {
-        const response = await fetch(GAS_WEB_APP_URL, { 
-          method: "POST", 
-          body: JSON.stringify({ action: "delete_product", id: parseInt(id) }) 
-        });
-        
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status);
-        }
-        
+        const response = await fetch(GAS_WEB_APP_URL, { method: "POST", body: JSON.stringify({ action: "delete_product", id: parseInt(id) }) });
+        if (!response.ok) throw new Error("HTTP " + response.status);
         const result = await response.json();
-        if (result.result === "success") { 
-          await loadProductsFromSheet(); 
-          renderAdminProductList(); 
-        } else { 
-          alert("Ошибка: " + result.message); 
-        }
-      } catch (err) { 
-        alert("Ошибка сети: " + err.message + "\n\n💡 Совет: Убедитесь, что в Google Apps Script нажато 'Начать развертывание' -> 'Новая версия'.");
-      } finally { 
-        btn.disabled = false; 
-        btn.textContent = "Скрыть"; 
-      }
+        if (result.result === "success") { await loadProductsFromSheet(); renderAdminProductList(); }
+        else alert("Ошибка: " + result.message);
+      } catch (err) { alert("Ошибка сети: " + err.message); }
+      finally { btn.disabled = false; btn.textContent = "Скрыть"; }
     });
   });
 }
@@ -976,7 +1009,6 @@ adminAddForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = adminAddForm.querySelector("button[type='submit']");
   btn.disabled = true; btn.textContent = "Добавление...";
-  
   const payload = {
     action: "add_product",
     name: document.getElementById("admin-prod-name").value.trim(),
@@ -988,7 +1020,6 @@ adminAddForm.addEventListener("submit", async (e) => {
     description: document.getElementById("admin-prod-desc").value.trim(),
     color: randomColor(document.getElementById("admin-prod-name").value.trim())
   };
-
   try {
     const response = await fetch(GAS_WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
     if (!response.ok) throw new Error("HTTP " + response.status);
@@ -998,35 +1029,25 @@ adminAddForm.addEventListener("submit", async (e) => {
       adminAddForm.reset();
       await loadProductsFromSheet();
       renderAdminProductList();
-    } else { alert("Ошибка: " + result.message); }
-  } catch (err) { 
-    alert("Ошибка сети: " + err.message + "\n\n💡 Совет: Убедитесь, что в Google Apps Script нажато 'Начать развертывание' -> 'Новая версия'.");
-  } finally { 
-    btn.disabled = false; 
-    btn.textContent = "➕ Добавить товар в таблицу"; 
-  }
+    } else alert("Ошибка: " + result.message);
+  } catch (err) { alert("Ошибка сети: " + err.message); }
+  finally { btn.disabled = false; btn.textContent = "➕ Добавить товар в таблицу"; }
 });
 
 // =========================================================
-// ИНИЦИАЛИЗАЦИЯ TELEGRAM И ПОЛЬЗОВАТЕЛЯ
+// ИНИЦИАЛИЗАЦИЯ TELEGRAM
 // =========================================================
 (function initTG() {
   try {
     const tg = window.Telegram && window.Telegram.WebApp; 
     if (!tg) return;
-    tg.ready(); 
-    tg.expand(); 
+    tg.ready(); tg.expand(); 
     if (tg.enableVerticalSwipes) tg.enableVerticalSwipes();
     
-    // 🔥 СОХРАНЯЕМ ДАННЫЕ ПОЛЬЗОВАТЕЛЯ
     if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
       currentUser = tg.initDataUnsafe.user;
       console.log("Пользователь Telegram:", currentUser);
-      
-      // Проверяем, является ли пользователь админом
-      if (currentUser.id === ADMIN_ID) {
-        isAdmin = true;
-      }
+      if (currentUser.id === ADMIN_ID) isAdmin = true;
     }
     
     const root = document.documentElement;
@@ -1045,7 +1066,6 @@ adminAddForm.addEventListener("submit", async (e) => {
   initAdminPanel();
 })();
 
-// FAQ аккордеон
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.faq-question').forEach(q => {
     q.addEventListener('click', () => {
