@@ -370,12 +370,11 @@ const STORE_CONFIG = {
     botToken: "9123057059:AAGw-P8S06gLudc2A6zbZ6UzE9KReUxroH4",
     adminChatId: "1976578731",
     adminId: 1976578731,
-    managerId: 1976578731,
-    managerPhone: "+79287704035"
+    managerId: 1976578731
   },
   sheets: {
     sheetId: "1pCBrOz11KUBazapzloKnnuRIR4WMw8mIHCdxUniugP4",
-    gasWebAppUrl: "https://script.google.com/macros/s/AKfycbznyGbnLJG9SSe2C5qYpZ866nIDpayyE5qt0jvcuRyyMYLwBbM7FSkuYV8FjGYMEC-x/exec"
+    gasWebAppUrl: "https://script.google.com/macros/s/AKfycbxENk4P0SrGI537eU61Ioafswcxv8HBtpH0y48VzWffxqw4164gc0agi2rAeuN66c9O/exec"
   },
   texts: {
     paymentTitle: "Оплата заказа",
@@ -747,7 +746,7 @@ function renderOrderDetail(order) {
     clientButtonHTML;
   
   document.getElementById("back-to-orders-btn").addEventListener("click", () => switchScreen("orders"));
-  document.getElementById("contact-manager-btn").addEventListener("click", () => openUserChat(MANAGER_ID, STORE_CONFIG.telegram.managerPhone));
+  document.getElementById("contact-manager-btn").addEventListener("click", openManagerChat);
   
   const clientBtn = document.getElementById("contact-client-btn");
   if (clientBtn) {
@@ -755,20 +754,23 @@ function renderOrderDetail(order) {
   }
 }
 
-function openUserChat(userId, phone) {
+function openUserChat(userId) {
   const tg = window.Telegram && window.Telegram.WebApp;
-  const cleanPhone = phone ? phone.replace(/[^0-9+]/g, '') : null;
-  const link = cleanPhone ? `https://t.me/${cleanPhone}` : `tg://user?id=${userId}`;
+  const link = 'tg://user?id=' + userId;
   
   if (tg && typeof tg.openTelegramLink === 'function') {
-    tg.openTelegramLink(link);
-  } else {
-    window.open(link, '_blank');
+    try {
+      tg.openTelegramLink(link);
+      return;
+    } catch (e) {
+      console.warn('openTelegramLink failed, trying fallback');
+    }
   }
+  window.location.href = link;
 }
 
 function openManagerChat() { 
-  openUserChat(MANAGER_ID, STORE_CONFIG.telegram.managerPhone); 
+  openUserChat(MANAGER_ID); 
 }
 
 function openDetail(id) {
@@ -906,14 +908,22 @@ document.getElementById("confirm-payment-btn").addEventListener("click", async (
   if (!currentOrder) return;
   const btn = document.getElementById("confirm-payment-btn"); btn.disabled = true; btn.textContent = "Отправка...";
   try {
-    const response = await fetch(GAS_WEB_APP_URL, { method: "POST", body: JSON.stringify(currentOrder) });
+    const response = await fetch(GAS_WEB_APP_URL, { 
+      method: "POST", 
+      body: JSON.stringify(currentOrder),
+      headers: { 'Content-Type': 'text/plain' }
+    });
+    
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    
     const result = await response.json();
     if (result.result !== "success") throw new Error(result.message || "Ошибка сервера");
+    
     saveOrder(currentOrder); renderOrders(); showPaymentSuccess();
   } catch (err) {
     currentOrder.status = "Ошибка отправки"; 
     saveOrder(currentOrder); renderOrders();
-    alert("⚠️ Заказ сохранен локально, но уведомление не отправлено.\nДетали: " + err.message);
+    alert("⚠️ Заказ сохранен локально, но уведомление не отправлено.\n\nДетали: " + err.message + "\n\nПроверьте:\n1. URL Apps Script в STORE_CONFIG\n2. Развернута ли 'Новая версия' Apps Script\n3. Доступ к Apps Script установлен на 'Все'");
     showPaymentSuccess();
   } finally { btn.disabled = false; btn.textContent = "Я оплатил"; }
 });
@@ -982,8 +992,7 @@ function renderAdminProductList() {
         if (result.result === "success") { 
           await loadProductsFromSheet(); 
           renderAdminProductList(); 
-        }
-        else alert("Ошибка: " + result.message);
+        } else alert("Ошибка: " + result.message);
       } catch (err) { alert("Ошибка сети: " + err.message); }
       finally { btn.disabled = false; btn.textContent = "Скрыть"; }
     });
@@ -1013,7 +1022,7 @@ adminAddForm.addEventListener("submit", async (e) => {
       alert("✅ Товар успешно добавлен в таблицу!");
       adminAddForm.reset();
       await loadProductsFromSheet();
-      fillCategories(); // 🔥 ЯВНО обновляем список категорий
+      fillCategories(); // 🔥 Явно обновляем список категорий
       renderAdminProductList();
     } else alert("Ошибка: " + result.message);
   } catch (err) { alert("Ошибка сети: " + err.message); }
