@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title id="page-title">Магазин</title>
+<title id="page-title">Наличие Мишани</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -203,7 +203,7 @@
 <header class="header">
   <div class="logo-container">
     <img id="store-logo" src="" alt="Logo" class="header-logo" />
-    <div class="logo-text"><span id="store-name">Магазин</span> <span id="store-subtitle"></span></div>
+    <div class="logo-text"><span id="store-name">Магазин</span><span id="store-subtitle"></span></div>
   </div>
   <div class="header-actions">
     <button class="admin-btn" id="admin-btn" aria-label="Админ панель" title="Админ панель">
@@ -355,9 +355,9 @@
 <script>
 const STORE_CONFIG = {
   name: "Наличие Мишани",
-  subtitle: "Наличие",
+  subtitle: "",
   accentColor: "#5A000A",
-  logoUrl: "https://sun9-7.vkuserphoto.ru/s/v1/ig2/mzGo7cvc7exXuP8rmQYi3SJAJ5ZCxHY4T85F-kRL9xi0tN-Z0089HiQtFFEO4AINHBACWyRoJM2nM19ju3yJzvV7.jpg?as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640&cs=640x0&from=bu&quality=95",
+  logoUrl: "https://sun9-69.vkuserphoto.ru/s/v1/ig2/fZSgiE_CkNfvnuOpkEfPXg3g-wLXf0BCpBHQ_aC1JcMq9WZ595uIqWSXB56EdQO5daUm2emordwtWMqB89rduKRu.jpg?as=32x32,48x48,72x72,108x108,160x160,240x239,360x359,480x479,540x539,640x639,720x718,1080x1078,1280x1277,1440x1437,1920x1916&cs=1920x0&from=bu&quality=95",
   payment: {
     cardNumber: "+7 928 770-40-35",
     cardLabel: "Номер телефона",
@@ -370,7 +370,8 @@ const STORE_CONFIG = {
     botToken: "9123057059:AAGw-P8S06gLudc2A6zbZ6UzE9KReUxroH4",
     adminChatId: "1976578731",
     adminId: 1976578731,
-    managerId: 1976578731
+    managerId: 1976578731,
+    managerPhone: "+79287704035"
   },
   sheets: {
     sheetId: "1pCBrOz11KUBazapzloKnnuRIR4WMw8mIHCdxUniugP4",
@@ -394,16 +395,15 @@ const STORE_CONFIG = {
 };
 
 const STORAGE_PREFIX = "mishani_";
-
 let currentUser = null;
 let isAdmin = false;
 
 function applyStoreConfig() {
-  document.title = STORE_CONFIG.name + " " + STORE_CONFIG.subtitle;
+  document.title = STORE_CONFIG.name;
   document.getElementById("store-logo").src = STORE_CONFIG.logoUrl;
   document.getElementById("store-logo").alt = STORE_CONFIG.name;
   document.getElementById("store-name").textContent = STORE_CONFIG.name;
-  document.getElementById("store-subtitle").textContent = STORE_CONFIG.subtitle;
+  document.getElementById("store-subtitle").textContent = STORE_CONFIG.subtitle ? " " + STORE_CONFIG.subtitle : "";
   document.getElementById("card-number").textContent = STORE_CONFIG.payment.cardNumber;
   document.getElementById("card-label").textContent = STORE_CONFIG.payment.cardLabel;
   document.getElementById("bank-name").textContent = STORE_CONFIG.payment.bank;
@@ -420,7 +420,6 @@ function applyStoreConfig() {
   document.getElementById("nav-catalog-text").textContent = STORE_CONFIG.texts.catalogTab;
   document.documentElement.style.setProperty("--accent", STORE_CONFIG.accentColor);
 }
-
 applyStoreConfig();
 
 const BOT_TOKEN = STORE_CONFIG.telegram.botToken;
@@ -437,7 +436,6 @@ let products = [];
 let dataLoaded = false;
 let dataError = null;
 let currentOrder = null;
-
 const state = { screen: "catalog", detailId: null, selectedSize: null, search: "", category: "all" };
 
 function parseCSV(text) {
@@ -750,27 +748,25 @@ function renderOrderDetail(order) {
   
   const clientBtn = document.getElementById("contact-client-btn");
   if (clientBtn) {
-    clientBtn.addEventListener("click", () => openUserChat(clientBtn.dataset.clientId));
+    clientBtn.addEventListener("click", () => openClientChat(clientBtn.dataset.clientId));
   }
 }
 
-function openUserChat(userId) {
+function openManagerChat() {
+  const cleanPhone = STORE_CONFIG.telegram.managerPhone.replace(/[^0-9+]/g, '');
+  openLink('https://t.me/' + cleanPhone);
+}
+
+function openClientChat(userId) {
+  openLink('tg://user?id=' + userId);
+}
+
+function openLink(link) {
   const tg = window.Telegram && window.Telegram.WebApp;
-  const link = 'tg://user?id=' + userId;
-  
   if (tg && typeof tg.openTelegramLink === 'function') {
-    try {
-      tg.openTelegramLink(link);
-      return;
-    } catch (e) {
-      console.warn('openTelegramLink failed, trying fallback');
-    }
+    try { tg.openTelegramLink(link); return; } catch(e) {}
   }
   window.location.href = link;
-}
-
-function openManagerChat() { 
-  openUserChat(MANAGER_ID); 
 }
 
 function openDetail(id) {
@@ -913,12 +909,9 @@ document.getElementById("confirm-payment-btn").addEventListener("click", async (
       body: JSON.stringify(currentOrder),
       headers: { 'Content-Type': 'text/plain' }
     });
-    
     if (!response.ok) throw new Error("HTTP " + response.status);
-    
     const result = await response.json();
     if (result.result !== "success") throw new Error(result.message || "Ошибка сервера");
-    
     saveOrder(currentOrder); renderOrders(); showPaymentSuccess();
   } catch (err) {
     currentOrder.status = "Ошибка отправки"; 
@@ -1022,7 +1015,7 @@ adminAddForm.addEventListener("submit", async (e) => {
       alert("✅ Товар успешно добавлен в таблицу!");
       adminAddForm.reset();
       await loadProductsFromSheet();
-      fillCategories(); // 🔥 Явно обновляем список категорий
+      fillCategories();
       renderAdminProductList();
     } else alert("Ошибка: " + result.message);
   } catch (err) { alert("Ошибка сети: " + err.message); }
