@@ -359,7 +359,7 @@ const STORE_CONFIG = {
   accentColor: "#5A000A",
   logoUrl: "https://sun9-69.vkuserphoto.ru/s/v1/ig2/fZSgiE_CkNfvnuOpkEfPXg3g-wLXf0BCpBHQ_aC1JcMq9WZ595uIqWSXB56EdQO5daUm2emordwtWMqB89rduKRu.jpg?as=32x32,48x48,72x72,108x108,160x160,240x239,360x359,480x479,540x539,640x639,720x718,1080x1078,1280x1277,1440x1437,1920x1916&cs=1920x0&from=bu&quality=95",
   payment: {
-    cardNumber: "+7 928 770-40-35",
+    cardNumber: "+7 909 419-37-80",
     cardLabel: "Номер телефона",
     bank: "Ozon Банк",
     recipient: "Михаил Г.",
@@ -371,7 +371,7 @@ const STORE_CONFIG = {
     adminChatId: "1976578731",
     adminId: 1976578731,
     managerId: 1976578731,
-    managerPhone: "+79287704035"
+    managerPhone: "+79094193780"
   },
   sheets: {
     sheetId: "1pCBrOz11KUBazapzloKnnuRIR4WMw8mIHCdxUniugP4",
@@ -752,9 +752,9 @@ function renderOrderDetail(order) {
   }
 }
 
+// 🔥 НАДЕЖНОЕ ОТКРЫТИЕ ЧАТА ПО ЧИСЛОВОМУ ID (работает всегда, независимо от настроек приватности)
 function openManagerChat() {
-  const cleanPhone = STORE_CONFIG.telegram.managerPhone.replace(/[^0-9+]/g, '');
-  openLink('https://t.me/' + cleanPhone);
+  openLink('tg://user?id=' + STORE_CONFIG.telegram.managerId);
 }
 
 function openClientChat(userId) {
@@ -764,9 +764,15 @@ function openClientChat(userId) {
 function openLink(link) {
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg && typeof tg.openTelegramLink === 'function') {
-    try { tg.openTelegramLink(link); return; } catch(e) {}
+    try { 
+      tg.openTelegramLink(link); 
+      return; 
+    } catch(e) {
+      console.error("tg.openTelegramLink failed", e);
+    }
   }
-  window.location.href = link;
+  // Fallback для браузеров
+  window.open(link, '_blank');
 }
 
 function openDetail(id) {
