@@ -151,12 +151,6 @@
   .copy-btn { background: var(--badge-bg); border: none; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); transition: all .15s; }
   .copy-btn:active { transform: scale(0.9); } .copy-btn.copied { background: var(--success); color: #fff; }
   .copy-btn svg { width: 16px; height: 16px; }
-  .receipt-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin: 20px 0; }
-  .receipt-title { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
-  .receipt-desc { font-size: 13px; color: var(--text-muted); margin: 0 0 16px; line-height: 1.5; }
-  .receipt-id-box { background: var(--badge-bg); border: 2px dashed var(--accent); border-radius: 12px; padding: 16px; text-align: center; }
-  .receipt-id-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .receipt-id-value { font-size: 24px; font-weight: 700; color: var(--accent); font-family: monospace; letter-spacing: 1px; }
   .payment-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
   .payment-btn { padding: 16px; border-radius: 12px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity .15s; }
   .payment-btn:active { opacity: 0.85; } .payment-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -256,14 +250,6 @@
           <div class="requisite-row"><span class="requisite-label" id="card-label">Номер телефона</span><span class="requisite-value"><span id="card-number"></span><button class="copy-btn" data-copy="card-number"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span></div>
           <div class="requisite-row"><span class="requisite-label">Банк</span><span class="requisite-value" id="bank-name"></span></div>
           <div class="requisite-row"><span class="requisite-label">Получатель</span><span class="requisite-value" id="recipient-name"></span></div>
-        </div>
-      </div>
-      <div class="receipt-section">
-        <h2 class="receipt-title">Подтверждение оплаты</h2>
-        <p class="receipt-desc" id="receipt-desc-text"></p>
-        <div class="receipt-id-box">
-          <div class="receipt-id-label">Ваш ID заказа</div>
-          <div class="receipt-id-value" id="receipt-order-id">—</div>
         </div>
       </div>
       <button class="btn-contact" id="payment-contact-manager-btn">
@@ -367,9 +353,6 @@
 </nav>
 
 <script>
-// =========================================================
-// 🔧 КОНФИГУРАЦИЯ МАГАЗИНА
-// =========================================================
 const STORE_CONFIG = {
   name: "Наличие Мишани",
   subtitle: "Наличие",
@@ -388,11 +371,11 @@ const STORE_CONFIG = {
     adminChatId: "1976578731",
     adminId: 1976578731,
     managerId: 1976578731,
-    managerPhone: "+79094193780" // 🔥 Добавлен номер для надежной ссылки
+    managerPhone: "+79287704035"
   },
   sheets: {
     sheetId: "1pCBrOz11KUBazapzloKnnuRIR4WMw8mIHCdxUniugP4",
-    gasWebAppUrl: "https://script.google.com/macros/s/AKfycbxENk4P0SrGI537eU61Ioafswcxv8HBtpH0y48VzWffxqw4164gc0agi2rAeuN66c9O/exec"
+    gasWebAppUrl: "https://script.google.com/macros/s/AKfycbznyGbnLJG9SSe2C5qYpZ866nIDpayyE5qt0jvcuRyyMYLwBbM7FSkuYV8FjGYMEC-x/exec"
   },
   texts: {
     paymentTitle: "Оплата заказа",
@@ -401,7 +384,7 @@ const STORE_CONFIG = {
     phonePlaceholder: "+7 (___) ___-__-__",
     addressLabel: "Адрес пункта выдачи Ozon",
     addressPlaceholder: "г. Москва, ул. Примерная, д. 1",
-    receiptDescription: "После оплаты, пожалуйста, <b>отправьте фото чека нашему менеджеру в Telegram</b>, указав ID вашего заказа. После подтверждения оплаты менеджером товар будет отправлен.",
+    receiptDescription: "После оплаты отправьте фото чека менеджеру, указав номер заказа.",
     catalogTab: "Наличие",
     searchPlaceholder: "Поиск по названию"
   },
@@ -430,7 +413,6 @@ function applyStoreConfig() {
   document.getElementById("delivery-label").textContent = STORE_CONFIG.payment.deliveryLabel;
   document.getElementById("payment-title-text").textContent = STORE_CONFIG.texts.paymentTitle;
   document.getElementById("payment-subtitle-text").textContent = STORE_CONFIG.texts.paymentSubtitle;
-  document.getElementById("receipt-desc-text").innerHTML = STORE_CONFIG.texts.receiptDescription;
   document.getElementById("phone-label").textContent = STORE_CONFIG.texts.phoneLabel;
   document.getElementById("order-phone").placeholder = STORE_CONFIG.texts.phonePlaceholder;
   document.getElementById("address-label").textContent = STORE_CONFIG.texts.addressLabel;
@@ -773,13 +755,9 @@ function renderOrderDetail(order) {
   }
 }
 
-// 🔥 ИСПРАВЛЕННАЯ ФУНКЦИЯ ОТКРЫТИЯ ЧАТА (ИСПОЛЬЗУЕТ https://t.me/+7... ВМЕСТО tg://)
 function openUserChat(userId, phone) {
   const tg = window.Telegram && window.Telegram.WebApp;
-  // Форматируем номер телефона для ссылки (убираем пробелы и дефисы)
   const cleanPhone = phone ? phone.replace(/[^0-9+]/g, '') : null;
-  
-  // Используем https://t.me/+7... как самый надежный способ открыть чат в Mini App
   const link = cleanPhone ? `https://t.me/${cleanPhone}` : `tg://user?id=${userId}`;
   
   if (tg && typeof tg.openTelegramLink === 'function') {
@@ -901,7 +879,6 @@ document.getElementById("order-submit").addEventListener("click", () => {
 function openPaymentScreen() {
   if (!currentOrder) return;
   document.getElementById("payment-amount").textContent = formatPrice(currentOrder.total);
-  document.getElementById("receipt-order-id").textContent = currentOrder.id;
   document.getElementById("payment-content").style.display = "block";
   document.getElementById("payment-success").classList.remove("active");
   switchScreen("payment", false);
@@ -971,9 +948,6 @@ document.getElementById("refresh-btn").addEventListener("click", async () => {
   try { await loadProductsFromSheet(); } finally { btn.classList.remove("spinning"); btn.disabled = false; }
 });
 
-// =========================================================
-// 🔥 ЛОГИКА АДМИН-ПАНЕЛИ
-// =========================================================
 const adminBtn = document.getElementById("admin-btn");
 const adminModalOverlay = document.getElementById("admin-modal-overlay");
 const adminModalClose = document.getElementById("admin-modal-close");
@@ -1005,7 +979,10 @@ function renderAdminProductList() {
         const response = await fetch(GAS_WEB_APP_URL, { method: "POST", body: JSON.stringify({ action: "delete_product", id: parseInt(id) }) });
         if (!response.ok) throw new Error("HTTP " + response.status);
         const result = await response.json();
-        if (result.result === "success") { await loadProductsFromSheet(); renderAdminProductList(); }
+        if (result.result === "success") { 
+          await loadProductsFromSheet(); 
+          renderAdminProductList(); 
+        }
         else alert("Ошибка: " + result.message);
       } catch (err) { alert("Ошибка сети: " + err.message); }
       finally { btn.disabled = false; btn.textContent = "Скрыть"; }
@@ -1036,15 +1013,13 @@ adminAddForm.addEventListener("submit", async (e) => {
       alert("✅ Товар успешно добавлен в таблицу!");
       adminAddForm.reset();
       await loadProductsFromSheet();
+      fillCategories(); // 🔥 ЯВНО обновляем список категорий
       renderAdminProductList();
     } else alert("Ошибка: " + result.message);
   } catch (err) { alert("Ошибка сети: " + err.message); }
   finally { btn.disabled = false; btn.textContent = "➕ Добавить товар в таблицу"; }
 });
 
-// =========================================================
-// ИНИЦИАЛИЗАЦИЯ TELEGRAM
-// =========================================================
 (function initTG() {
   try {
     const tg = window.Telegram && window.Telegram.WebApp; 
