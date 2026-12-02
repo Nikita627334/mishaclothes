@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title id="page-title">Наличие Мишани</title>
+<title id="page-title">Магазин</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -98,30 +98,20 @@
   .btn-link { background: none; border: none; color: var(--accent); font-weight: 500; font-size: 14px; cursor: pointer; padding: 6px 0; }
   .detail-header { display: flex; align-items: center; padding: 10px 0; gap: 10px; }
   .back-btn { background: none; border: none; color: var(--accent); font-size: 15px; font-weight: 500; cursor: pointer; padding: 6px 4px; display: flex; align-items: center; gap: 4px; }
-  
-  /* 🔥 ОБЁРТКА КАРУСЕЛИ — точки теперь вне прокручиваемой области */
   .carousel-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: #f5f5f5;
-    margin-bottom: 16px;
+    position: relative; width: 100%; aspect-ratio: 1 / 1;
+    border-radius: var(--radius); overflow: hidden;
+    background: #f5f5f5; margin-bottom: 16px;
   }
   @media (prefers-color-scheme: dark) { .carousel-container { background: #262628; } }
-  
   .detail-img-carousel {
     width: 100%; height: 100%;
     display: flex; overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x mandatory; scroll-behavior: smooth; 
-    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
   }
   .detail-img-carousel::-webkit-scrollbar { display: none; }
   .carousel-item { flex: 0 0 100%; scroll-snap-align: center; width: 100%; height: 100%; }
   .carousel-item img, .carousel-item svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-  
-  /* 🔥 ТОЧКИ ТЕПЕРЬ ВНЕ КАРУСЕЛИ — не прокручиваются */
   .carousel-dots {
     position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
     display: flex; gap: 8px; z-index: 5;
@@ -138,7 +128,6 @@
     width: 24px; border-radius: 10px;
     background: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   }
-
   .detail-title { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
   .detail-price { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
   .detail-desc { color: var(--text); font-size: 14px; line-height: 1.6; margin: 0 0 18px; white-space: pre-line; }
@@ -232,38 +221,20 @@
   .refresh-statuses-btn:active { background: var(--border); }
   .refresh-statuses-btn svg { width: 14px; height: 14px; }
   .custom-file-upload {
-    border: 2px dashed var(--border);
-    border-radius: 12px;
-    padding: 24px 16px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    background: var(--surface);
-    color: var(--text-muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
+    border: 2px dashed var(--border); border-radius: 12px;
+    padding: 24px 16px; text-align: center; cursor: pointer;
+    transition: all 0.2s ease; background: var(--surface);
+    color: var(--text-muted); display: flex; flex-direction: column;
+    align-items: center; gap: 8px; font-size: 14px; font-weight: 500;
   }
-  .custom-file-upload:hover {
-    border-color: var(--accent);
-    background: rgba(90, 0, 10, 0.03);
-    color: var(--accent);
-  }
-  .custom-file-upload svg {
-    width: 32px; height: 32px; opacity: 0.6;
-  }
+  .custom-file-upload:hover { border-color: var(--accent); background: rgba(90, 0, 10, 0.03); color: var(--accent); }
+  .custom-file-upload svg { width: 32px; height: 32px; opacity: 0.6; }
   #admin-prod-images { display: none; }
-  .image-preview-container {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
-  }
+  .image-preview-container { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   .image-preview-item {
     width: 70px; height: 70px; border-radius: 12px; overflow: hidden;
     position: relative; border: 1px solid var(--border);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    transition: transform 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: transform 0.2s;
   }
   .image-preview-item:hover { transform: translateY(-2px); }
   .image-preview-item img { width: 100%; height: 100%; object-fit: cover; }
@@ -274,7 +245,6 @@
     font-size: 16px; line-height: 1;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    transition: background 0.2s;
   }
   .image-preview-item .remove-img:hover { background: #c0392b; }
   ::-webkit-scrollbar { width: 0; height: 0; }
@@ -301,7 +271,7 @@
   <div class="controls">
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="search-input" type="text" placeholder="Поиск по названию" />
+      <input id="search-input" type="text" placeholder="Поиск" />
     </div>
     <div class="select-wrap">
       <select id="category-select"><option value="all">Все категории</option></select>
@@ -325,18 +295,18 @@
       </div>
       <div class="payment-details">
         <div class="payment-amount">
-          <div class="payment-amount-label">Сумма к оплате</div>
+          <div class="payment-amount-label" id="amount-label">Сумма к оплате</div>
           <div class="payment-amount-value" id="payment-amount">0 ₽</div>
         </div>
         <div class="payment-requisites">
           <div class="requisite-row"><span class="requisite-label" id="card-label">Номер телефона</span><span class="requisite-value"><span id="card-number"></span><button class="copy-btn" data-copy="card-number"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span></div>
-          <div class="requisite-row"><span class="requisite-label">Банк</span><span class="requisite-value" id="bank-name"></span></div>
-          <div class="requisite-row"><span class="requisite-label">Получатель</span><span class="requisite-value" id="recipient-name"></span></div>
+          <div class="requisite-row"><span class="requisite-label" id="bank-label">Банк</span><span class="requisite-value" id="bank-name"></span></div>
+          <div class="requisite-row"><span class="requisite-label" id="recipient-label">Получатель</span><span class="requisite-value" id="recipient-name"></span></div>
         </div>
       </div>
       <button class="btn-contact" id="payment-contact-manager-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        Есть вопросы? Написать менеджеру
+        <span id="contact-question-text">Есть вопросы? Написать менеджеру</span>
       </button>
       <div class="payment-actions">
         <button class="payment-btn payment-btn-primary" id="confirm-payment-btn">Я оплатил</button>
@@ -346,12 +316,12 @@
     
     <div class="payment-success" id="payment-success">
       <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <h2 class="success-title">Заказ оформлен!</h2>
-      <p class="success-desc">Ваш заказ принят в обработку. После подтверждения оплаты менеджером вы получите уведомление в Telegram.</p>
+      <h2 class="success-title" id="success-title">Заказ оформлен!</h2>
+      <p class="success-desc" id="success-desc">Ваш заказ принят в обработку.</p>
       
       <button class="btn-contact" id="success-contact-manager-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        Написать менеджеру
+        <span id="contact-manager-text">Написать менеджеру</span>
       </button>
       
       <button class="payment-btn payment-btn-primary" id="back-to-catalog-btn" style="margin-top: 12px;">Вернуться в каталог</button>
@@ -362,28 +332,26 @@
 <div id="modal-overlay" class="modal-overlay">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">Оформление заявки</div>
+      <div class="modal-title" id="order-modal-title">Оформление заявки</div>
       <button class="close-btn" id="modal-close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="modal-body">
-      <div class="form-group"><label class="form-label">Товар</label><input id="order-product" class="form-input readonly-input" readonly /></div>
-      <div class="form-group"><label class="form-label">Размер</label><input id="order-size" class="form-input readonly-input" readonly /></div>
-      <div class="form-group"><label class="form-label">Имя</label><input id="order-name" class="form-input" type="text" placeholder="Иван" /></div>
-      <div class="form-group"><label class="form-label" id="phone-label">Номер телефона</label><input id="order-phone" class="form-input" type="tel" placeholder="+7 (___) ___-__-__" /></div>
-      <div class="form-group"><label class="form-label" id="address-label">Адрес пункта выдачи Ozon</label><input id="order-address" class="form-input" type="text" placeholder="г. Москва, ул. Примерная, д. 1" /></div>
+      <div class="form-group"><label class="form-label" id="label-product">Товар</label><input id="order-product" class="form-input readonly-input" readonly /></div>
+      <div class="form-group"><label class="form-label" id="label-size">Размер</label><input id="order-size" class="form-input readonly-input" readonly /></div>
+      <div class="form-group"><label class="form-label" id="label-name">Имя</label><input id="order-name" class="form-input" type="text" placeholder="Иван" /></div>
+      <div class="form-group"><label class="form-label" id="label-phone">Номер телефона</label><input id="order-phone" class="form-input" type="tel" placeholder="+7 (___) ___-__-__" /></div>
+      <div class="form-group"><label class="form-label" id="label-address">Адрес пункта выдачи Ozon</label><input id="order-address" class="form-input" type="text" placeholder="г. Москва, ул. Примерная, д. 1" /></div>
       <div class="summary">
-        <div class="summary-row"><span>Товар</span><span id="sum-product">0 ₽</span></div>
+        <div class="summary-row"><span id="summary-product-label">Товар</span><span id="sum-product">0 ₽</span></div>
         <div class="summary-row"><span id="delivery-label">Доставка</span><span id="delivery-cost-display">0 ₽</span></div>
-        <div class="summary-row total"><span>Итого</span><span id="sum-total">0 ₽</span></div>
+        <div class="summary-row total"><span id="summary-total-label">Итого</span><span id="sum-total">0 ₽</span></div>
       </div>
       <div class="faq-section">
-        <div class="faq-title">
+        <div class="faq-title" id="faq-title-text">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           Популярные вопросы
         </div>
-        <div class="faq-item"><button class="faq-question">Как получить товар?</button><div class="faq-answer">После подтверждения оплаты мы оформим доставку через Ozon. Вам придет уведомление с кодом для получения в выбранном пункте выдачи.</div></div>
-        <div class="faq-item"><button class="faq-question">Сколько стоит доставка?</button><div class="faq-answer">Стоимость доставки фиксированная и составляет 400 ₽, она уже включена в итоговую сумму заказа.</div></div>
-        <div class="faq-item"><button class="faq-question">Как связаться с менеджером?</button><div class="faq-answer">Вы можете нажать кнопку "Написать менеджеру" на странице товара или в деталях вашего заказа.</div></div>
+        <div id="faq-container"></div>
       </div>
       <button class="btn-full" id="order-submit" style="margin-top: 20px;">Перейти к оплате</button>
     </div>
@@ -393,11 +361,11 @@
 <div id="admin-modal-overlay" class="modal-overlay">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">⚙️ Управление каталогом</div>
+      <div class="modal-title" id="admin-modal-title">⚙️ Управление каталогом</div>
       <button class="close-btn" id="admin-modal-close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="modal-body">
-      <div class="admin-warning">✅ Изменения сохраняются напрямую в Google Таблицу и видны всем пользователям!</div>
+      <div class="admin-warning" id="admin-warning-text">✅ Изменения сохраняются напрямую в Google Таблицу и видны всем пользователям!</div>
       <form id="admin-add-form" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
         <input type="text" id="admin-prod-name" class="form-input" placeholder="Название товара *" required />
         <div style="display: flex; gap: 10px;">
@@ -406,22 +374,22 @@
         </div>
         <input type="text" id="admin-prod-sizes" class="form-input" placeholder="Размеры (через запятую: S, M, L)" />
         
-        <label class="form-label">Фотографии товара (до 10 шт.)</label>
+        <label class="form-label" id="photos-label">Фотографии товара (до 10 шт.)</label>
         <label for="admin-prod-images" class="custom-file-upload">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Нажмите, чтобы выбрать фото</span>
+          <span id="photos-upload-hint">Нажмите, чтобы выбрать фото</span>
         </label>
         <input type="file" id="admin-prod-images" multiple accept="image/*" />
         <div id="image-preview" class="image-preview-container"></div>
         
         <select id="admin-prod-status" class="form-input">
-          <option value="В наличии">В наличии</option>
-          <option value="Нет в наличии">Нет в наличии</option>
+          <option value="В наличии" id="status-available">В наличии</option>
+          <option value="Нет в наличии" id="status-unavailable">Нет в наличии</option>
         </select>
         <textarea id="admin-prod-desc" class="form-input" placeholder="Описание" rows="2" style="resize: vertical;"></textarea>
-        <button type="submit" class="btn-full" style="background: var(--success);">➕ Добавить товар в таблицу</button>
+        <button type="submit" class="btn-full" style="background: var(--success);" id="admin-add-btn">➕ Добавить товар в таблицу</button>
       </form>
-      <h3 style="font-size: 15px; margin-bottom: 8px;">Текущие товары (для скрытия):</h3>
+      <h3 style="font-size: 15px; margin-bottom: 8px;" id="admin-current-products-label">Текущие товары (для скрытия):</h3>
       <div id="admin-product-list" class="admin-product-list"></div>
     </div>
   </div>
@@ -434,28 +402,39 @@
   </button>
   <button class="nav-item" data-screen="favorites">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-    <span>Избранное</span>
+    <span id="nav-favorites-text">Избранное</span>
   </button>
   <button class="nav-item" data-screen="orders">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-    <span>Заказы</span>
+    <span id="nav-orders-text">Заказы</span>
   </button>
 </nav>
 
 <script>
+// =========================================================
+// 🔧 РАСШИРЕННАЯ КОНФИГУРАЦИЯ МАГАЗИНА
+// =========================================================
 const STORE_CONFIG = {
+  // === БРЕНД ===
   name: "Наличие Мишани",
   subtitle: "",
   accentColor: "#5A000A",
   logoUrl: "https://sun9-69.vkuserphoto.ru/s/v1/ig2/fZSgiE_CkNfvnuOpkEfPXg3g-wLXf0BCpBHQ_aC1JcMq9WZ595uIqWSXB56EdQO5daUm2emordwtWMqB89rduKRu.jpg?as=32x32,48x48,72x72,108x108,160x160,240x239,360x359,480x479,540x539,640x639,720x718,1080x1078,1280x1277,1440x1437,1920x1916&cs=1920x0&from=bu&quality=95",
+  
+  // === ОПЛАТА ===
   payment: {
     cardNumber: "+7 909 419-37-80",
     cardLabel: "Номер телефона",
     bank: "Ozon Банк",
     recipient: "Михаил Г.",
     deliveryCost: 400,
-    deliveryLabel: "Доставка"
+    deliveryLabel: "Доставка",
+    amountLabel: "Сумма к оплате",
+    bankLabel: "Банк",
+    recipientLabel: "Получатель"
   },
+  
+  // === TELEGRAM ===
   telegram: {
     botToken: "9123057059:AAGw-P8S06gLudc2A6zbZ6UzE9KReUxroH4",
     adminChatId: "1976578731",
@@ -463,52 +442,233 @@ const STORE_CONFIG = {
     managerId: 1976578731,
     managerPhone: "+79094193780"
   },
+  
+  // === GOOGLE ТАБЛИЦА ===
   sheets: {
     sheetId: "1pCBrOz11KUBazapzloKnnuRIR4WMw8mIHCdxUniugP4",
     gasWebAppUrl: "https://script.google.com/macros/s/AKfycbxENk4P0SrGI537eU61Ioafswcxv8HBtpH0y48VzWffxqw4164gc0agi2rAeuN66c9O/exec"
   },
-  texts: {
+  
+  // === ТЕКСТЫ ИНТЕРФЕЙСА ===
+  ui: {
+    // Навигация
+    navCatalog: "Каталог",
+    navFavorites: "Избранное",
+    navOrders: "Заказы",
+    
+    // Поиск и фильтры
+    searchPlaceholder: "Поиск по названию",
+    allCategories: "Все категории",
+    noResultsTitle: "Ничего не найдено",
+    noResultsText: "Попробуйте изменить запрос или категорию",
+    
+    // Пустые состояния
+    emptyFavoritesTitle: "В избранном пока пусто",
+    emptyFavoritesText: "Нажмите на сердечко, чтобы добавить товар",
+    emptyOrdersTitle: "Заказов пока нет",
+    emptyOrdersText: "Ваши оформленные заказы появятся здесь",
+    
+    // Детали товара
+    sizeLabel: "Размер",
+    selectSizeAlert: "Пожалуйста, выберите размер",
+    orderBtn: "Заказать",
+    outOfStockBtn: "Нет в наличии",
+    managerBtn: "Менеджер",
+    backBtn: "Назад",
+    
+    // Форма заказа
+    orderModalTitle: "Оформление заявки",
+    fieldProduct: "Товар",
+    fieldSize: "Размер",
+    fieldName: "Имя",
+    namePlaceholder: "Иван",
+    fieldPhone: "Номер телефона",
+    phonePlaceholder: "+7 (___) ___-__-__",
+    fieldAddress: "Адрес пункта выдачи Ozon",
+    addressPlaceholder: "г. Москва, ул. Примерная, д. 1",
+    fieldTotal: "Итого",
+    submitOrderBtn: "Перейти к оплате",
+    requiredFieldsAlert: "Пожалуйста, заполните все поля",
+    
+    // Оплата
     paymentTitle: "Оплата заказа",
     paymentSubtitle: "Переведите сумму по реквизитам ниже",
-    phoneLabel: "Номер телефона, на который зарегистрирован аккаунт Ozon",
-    phonePlaceholder: "+7 (___) ___-__-__",
-    addressLabel: "Адрес пункта выдачи Ozon",
-    addressPlaceholder: "г. Москва, ул. Примерная, д. 1",
-    receiptDescription: "После оплаты отправьте фото чека менеджеру, указав номер заказа.",
-    catalogTab: "Наличие",
-    searchPlaceholder: "Поиск по названию"
+    payBtn: "Я оплатил",
+    cancelOrderBtn: "Отменить заказ",
+    cancelConfirm: "Отменить заказ?",
+    contactManagerBtn: "Написать менеджеру",
+    contactManagerQuestion: "Есть вопросы? Написать менеджеру",
+    sendingText: "Отправка...",
+    
+    // Успех
+    successTitle: "Заказ оформлен!",
+    successDesc: "Ваш заказ принят в обработку. После подтверждения оплаты менеджером вы получите уведомление в Telegram.",
+    backToCatalogBtn: "Вернуться в каталог",
+    
+    // Заказы
+    orderDetailsBtn: "Подробнее",
+    orderDetailPrefix: "Заказ №",
+    backToOrdersBtn: "Назад к заказам",
+    refreshStatusesBtn: "Обновить статусы заказов",
+    updatingStatuses: "Обновление...",
+    
+    // Детали заказа
+    detailDate: "📅 Дата",
+    detailProduct: "📦 Товар",
+    detailSize: "📏 Размер",
+    detailStatus: "📌 Статус",
+    detailName: "👤 Имя",
+    detailPhone: "📱 Телефон",
+    detailAddress: "📍 Адрес",
+    detailSum: "💰 Сумма",
+    
+    // Статусы
+    statusPending: "Ожидает подтверждения оплаты",
+    statusConfirmed: "Заказ принят",
+    statusCancelled: "Отменён",
+    statusError: "Ошибка отправки",
+    
+    // Ошибки
+    errorSendingTitle: "⚠️ Заказ сохранен локально",
+    errorSendingText: "уведомление не отправлено.\n\nДетали: ",
+    errorChecklist: "\n\nПроверьте:\n1. URL Apps Script в STORE_CONFIG\n2. Развернута ли 'Новая версия' Apps Script\n3. Доступ к Apps Script установлен на 'Все'",
+    
+    // Админка
+    adminPanelTitle: "⚙️ Управление каталогом",
+    adminWarning: "✅ Изменения сохраняются напрямую в Google Таблицу и видны всем пользователям!",
+    adminAddBtn: "➕ Добавить товар в таблицу",
+    adminAdding: "Загрузка фото и добавление...",
+    adminSuccess: "✅ Товар успешно добавлен в таблицу!",
+    adminCurrentProducts: "Текущие товары (для скрытия):",
+    adminHideBtn: "Скрыть",
+    adminHideConfirm: "Скрыть этот товар из каталога?",
+    adminNoProducts: "Товаров нет",
+    adminAddProcessing: "...",
+    
+    // Поля админки
+    adminNamePlaceholder: "Название товара *",
+    adminPricePlaceholder: "Цена (₽) *",
+    adminCategoryPlaceholder: "Категория *",
+    adminSizesPlaceholder: "Размеры (через запятую: S, M, L)",
+    adminImagePlaceholder: "Ссылка на изображение (URL)",
+    adminDescPlaceholder: "Описание",
+    adminStatusAvailable: "В наличии",
+    adminStatusUnavailable: "Нет в наличии",
+    
+    // Фото
+    photosLabel: "Фотографии товара (до 10 шт.)",
+    photosUploadHint: "Нажмите, чтобы выбрать фото",
+    photosMaxAlert: "Можно загрузить максимум 10 фотографий.",
+    
+    // FAQ
+    faqTitle: "Популярные вопросы",
+    faqItems: [
+      { q: "Как получить товар?", a: "После подтверждения оплаты мы оформим доставку через Ozon. Вам придет уведомление с кодом для получения в выбранном пункте выдачи." },
+      { q: "Сколько стоит доставка?", a: "Стоимость доставки фиксированная и составляет 400 ₽, она уже включена в итоговую сумму заказа." },
+      { q: "Как связаться с менеджером?", a: "Вы можете нажать кнопку \"Написать менеджеру\" на странице товара или в деталях вашего заказа." }
+    ],
+    
+    // Прочее
+    loadingText: "Загружаем товары…",
+    networkError: "Ошибка сети: ",
+    serverError: "Ошибка сервера"
   },
+  
+  // === FALLBACK ТОВАРЫ ===
   fallbackProducts: [
     { id: 1, name: "Кроссовки Urban Runner", category: "Обувь", price: 8900, sizes: ["39","40","41","42","43","44"], description: "Легкие кроссовки для города.", imageUrls: [], status: "В наличии", color: "#c9a88a" },
     { id: 2, name: "Куртка Winter Parka", category: "Куртки", price: 14500, sizes: ["S","M","L","XL"], description: "Теплая зимняя куртка.", imageUrls: [], status: "В наличии", color: "#2c3e50" }
   ]
 };
 
+// Алиас для удобства
+const UI = STORE_CONFIG.ui;
+
 const STORAGE_PREFIX = "mishani_";
 let currentUser = null;
 let isAdmin = false;
 let selectedImagesBase64 = [];
 
+// =========================================================
+// ПРИМЕНЕНИЕ КОНФИГА К HTML
+// =========================================================
 function applyStoreConfig() {
   document.title = STORE_CONFIG.name;
   document.getElementById("store-logo").src = STORE_CONFIG.logoUrl;
   document.getElementById("store-logo").alt = STORE_CONFIG.name;
   document.getElementById("store-name").textContent = STORE_CONFIG.name;
   document.getElementById("store-subtitle").textContent = STORE_CONFIG.subtitle ? " " + STORE_CONFIG.subtitle : "";
+  
+  // Оплата
   document.getElementById("card-number").textContent = STORE_CONFIG.payment.cardNumber;
   document.getElementById("card-label").textContent = STORE_CONFIG.payment.cardLabel;
   document.getElementById("bank-name").textContent = STORE_CONFIG.payment.bank;
   document.getElementById("recipient-name").textContent = STORE_CONFIG.payment.recipient;
+  document.getElementById("bank-label").textContent = STORE_CONFIG.payment.bankLabel;
+  document.getElementById("recipient-label").textContent = STORE_CONFIG.payment.recipientLabel;
+  document.getElementById("amount-label").textContent = STORE_CONFIG.payment.amountLabel;
   document.getElementById("delivery-cost-display").textContent = formatPrice(STORE_CONFIG.payment.deliveryCost);
   document.getElementById("delivery-label").textContent = STORE_CONFIG.payment.deliveryLabel;
-  document.getElementById("payment-title-text").textContent = STORE_CONFIG.texts.paymentTitle;
-  document.getElementById("payment-subtitle-text").textContent = STORE_CONFIG.texts.paymentSubtitle;
-  document.getElementById("phone-label").textContent = STORE_CONFIG.texts.phoneLabel;
-  document.getElementById("order-phone").placeholder = STORE_CONFIG.texts.phonePlaceholder;
-  document.getElementById("address-label").textContent = STORE_CONFIG.texts.addressLabel;
-  document.getElementById("order-address").placeholder = STORE_CONFIG.texts.addressPlaceholder;
-  document.getElementById("search-input").placeholder = STORE_CONFIG.texts.searchPlaceholder;
-  document.getElementById("nav-catalog-text").textContent = STORE_CONFIG.texts.catalogTab;
+  
+  // Страница оплаты
+  document.getElementById("payment-title-text").textContent = UI.paymentTitle;
+  document.getElementById("payment-subtitle-text").textContent = UI.paymentSubtitle;
+  document.getElementById("confirm-payment-btn").textContent = UI.payBtn;
+  document.getElementById("cancel-payment-btn").textContent = UI.cancelOrderBtn;
+  document.getElementById("contact-question-text").textContent = UI.contactManagerQuestion;
+  
+  // Успех
+  document.getElementById("success-title").textContent = UI.successTitle;
+  document.getElementById("success-desc").textContent = UI.successDesc;
+  document.getElementById("contact-manager-text").textContent = UI.contactManagerBtn;
+  document.getElementById("back-to-catalog-btn").textContent = UI.backToCatalogBtn;
+  
+  // Модалка заказа
+  document.getElementById("order-modal-title").textContent = UI.orderModalTitle;
+  document.getElementById("label-product").textContent = UI.fieldProduct;
+  document.getElementById("label-size").textContent = UI.fieldSize;
+  document.getElementById("label-name").textContent = UI.fieldName;
+  document.getElementById("order-name").placeholder = UI.namePlaceholder;
+  document.getElementById("label-phone").textContent = UI.fieldPhone;
+  document.getElementById("order-phone").placeholder = UI.phonePlaceholder;
+  document.getElementById("label-address").textContent = UI.fieldAddress;
+  document.getElementById("order-address").placeholder = UI.addressPlaceholder;
+  document.getElementById("summary-product-label").textContent = UI.fieldProduct;
+  document.getElementById("summary-total-label").textContent = UI.fieldTotal;
+  document.getElementById("order-submit").textContent = UI.submitOrderBtn;
+  
+  // Поиск и категории
+  document.getElementById("search-input").placeholder = UI.searchPlaceholder;
+  document.getElementById("nav-catalog-text").textContent = UI.navCatalog;
+  document.getElementById("nav-favorites-text").textContent = UI.navFavorites;
+  document.getElementById("nav-orders-text").textContent = UI.navOrders;
+  
+  // FAQ
+  document.getElementById("faq-title-text").innerHTML = 
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ' +
+    UI.faqTitle;
+  
+  const faqContainer = document.getElementById("faq-container");
+  faqContainer.innerHTML = UI.faqItems.map(item => 
+    '<div class="faq-item"><button class="faq-question">' + escapeHtml(item.q) + '</button><div class="faq-answer">' + escapeHtml(item.a) + '</div></div>'
+  ).join("");
+  
+  // Админка
+  document.getElementById("admin-modal-title").textContent = UI.adminPanelTitle;
+  document.getElementById("admin-warning-text").textContent = UI.adminWarning;
+  document.getElementById("admin-add-btn").textContent = UI.adminAddBtn;
+  document.getElementById("admin-current-products-label").textContent = UI.adminCurrentProducts;
+  document.getElementById("admin-prod-name").placeholder = UI.adminNamePlaceholder;
+  document.getElementById("admin-prod-price").placeholder = UI.adminPricePlaceholder;
+  document.getElementById("admin-prod-category").placeholder = UI.adminCategoryPlaceholder;
+  document.getElementById("admin-prod-sizes").placeholder = UI.adminSizesPlaceholder;
+  document.getElementById("admin-prod-desc").placeholder = UI.adminDescPlaceholder;
+  document.getElementById("status-available").textContent = UI.adminStatusAvailable;
+  document.getElementById("status-unavailable").textContent = UI.adminStatusUnavailable;
+  document.getElementById("photos-label").textContent = UI.photosLabel;
+  document.getElementById("photos-upload-hint").textContent = UI.photosUploadHint;
+  
+  // Акцентный цвет
   document.documentElement.style.setProperty("--accent", STORE_CONFIG.accentColor);
 }
 applyStoreConfig();
@@ -627,16 +787,13 @@ async function loadProductsFromSheet() {
       const color = /^#?[0-9a-f]{3,6}$/i.test(colorRaw) ? (colorRaw.startsWith("#") ? colorRaw : "#" + colorRaw) : randomColor(name);
 
       parsed.push({ 
-        id: i + 1, 
-        name, 
+        id: i + 1, name, 
         category: category || "Без категории", 
         price, 
         sizes: sizes.length ? sizes : ["—"], 
-        description, 
-        imageUrls, 
+        description, imageUrls, 
         status: (r[idx.status] || "В наличии").trim(), 
-        color, 
-        source: "sheet" 
+        color, source: "sheet" 
       });
     }
     
@@ -688,11 +845,14 @@ function fillCategories() {
   const sel = document.getElementById("category-select"); 
   const current = state.category;
   const cats = [...new Set(products.map(p => p.category).filter(c => c && c !== "Без категории"))].sort();
-  sel.innerHTML = '<option value="all">Все категории</option>' + cats.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("");
+  sel.innerHTML = '<option value="all">' + escapeHtml(UI.allCategories) + '</option>' + cats.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("");
   if (cats.includes(current)) sel.value = current; else sel.value = "all";
 }
 
-function renderLoader() { document.getElementById("catalog-grid").innerHTML = '<div class="loader" style="grid-column: 1/-1;"><div class="spinner"></div><div>Загружаем товары…</div></div>'; }
+function renderLoader() { 
+  document.getElementById("catalog-grid").innerHTML = 
+    '<div class="loader" style="grid-column: 1/-1;"><div class="spinner"></div><div>' + UI.loadingText + '</div></div>'; 
+}
 
 function cardHTML(p) {
   return '<div class="card" data-id="' + p.id + '">' +
@@ -717,7 +877,7 @@ function renderCatalog() {
     return matchQ && matchC;
   });
   if (filtered.length === 0) {
-    grid.innerHTML = errorHTML + '<div class="empty" style="grid-column: 1/-1;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><h3>Ничего не найдено</h3><p>Попробуйте изменить запрос или категорию</p></div>';
+    grid.innerHTML = errorHTML + '<div class="empty" style="grid-column: 1/-1;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><h3>' + escapeHtml(UI.noResultsTitle) + '</h3><p>' + escapeHtml(UI.noResultsText) + '</p></div>';
     return;
   }
   grid.innerHTML = errorHTML + filtered.map(cardHTML).join("");
@@ -740,7 +900,7 @@ function renderFavorites() {
   const list = document.getElementById("favorites-list");
   const favProducts = products.filter(p => isFavorite(p.id));
   if (favProducts.length === 0) {
-    list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><h3>В избранном пока пусто</h3><p>Нажмите на сердечко, чтобы добавить товар</p></div>';
+    list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><h3>' + escapeHtml(UI.emptyFavoritesTitle) + '</h3><p>' + escapeHtml(UI.emptyFavoritesText) + '</p></div>';
     return;
   }
   list.innerHTML = '<div class="grid">' + favProducts.map(cardHTML).join("") + '</div>';
@@ -750,30 +910,30 @@ function renderFavorites() {
 function renderOrders() {
   const list = document.getElementById("orders-list"); const orders = getOrders();
   if (orders.length === 0) {
-    list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><h3>Заказов пока нет</h3><p>Ваши оформленные заказы появятся здесь</p></div>';
+    list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><h3>' + escapeHtml(UI.emptyOrdersTitle) + '</h3><p>' + escapeHtml(UI.emptyOrdersText) + '</p></div>';
     return;
   }
   
-  let refreshBtnHTML = '<button class="refresh-statuses-btn" id="refresh-statuses-btn">' +
+  const refreshBtnHTML = '<button class="refresh-statuses-btn" id="refresh-statuses-btn">' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>' +
-    'Обновить статусы заказов</button>';
+    escapeHtml(UI.refreshStatusesBtn) + '</button>';
   
   list.innerHTML = refreshBtnHTML + '<div class="orders-list">' + orders.map(o => {
     const badgeClass = getStatusBadgeClass(o.status);
-    return '<div class="order-card" data-order-id="' + escapeHtml(o.id) + '"><div class="order-top"><div><div class="order-title">Заказ №' + escapeHtml(o.id) + '</div><div class="order-date">' + escapeHtml(o.date) + '</div></div>' +
+    return '<div class="order-card" data-order-id="' + escapeHtml(o.id) + '"><div class="order-top"><div><div class="order-title">' + escapeHtml(UI.orderDetailPrefix) + escapeHtml(o.id) + '</div><div class="order-date">' + escapeHtml(o.date) + '</div></div>' +
     '<span class="badge ' + badgeClass + '">' + escapeHtml(o.status) + '</span></div>' +
     '<div style="font-size:14px;color:var(--text-muted);">' + escapeHtml(o.product) + ' · размер ' + escapeHtml(o.size) + '</div>' +
-    '<div class="order-bottom"><div class="order-total">' + formatPrice(o.total) + '</div><button class="btn-link" data-order-id="' + escapeHtml(o.id) + '">Подробнее</button></div></div>';
+    '<div class="order-bottom"><div class="order-total">' + formatPrice(o.total) + '</div><button class="btn-link" data-order-id="' + escapeHtml(o.id) + '">' + escapeHtml(UI.orderDetailsBtn) + '</button></div></div>';
   }).join("") + '</div>';
   
   const refreshBtn = document.getElementById("refresh-statuses-btn");
   if (refreshBtn) {
     refreshBtn.addEventListener("click", async () => {
       refreshBtn.disabled = true;
-      refreshBtn.textContent = "Обновление...";
+      refreshBtn.textContent = UI.updatingStatuses;
       await refreshOrderStatuses();
       refreshBtn.disabled = false;
-      refreshBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Обновить статусы заказов';
+      refreshBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>' + escapeHtml(UI.refreshStatusesBtn);
     });
   }
   
@@ -829,21 +989,21 @@ function renderOrderDetail(order) {
   const badgeClass = getStatusBadgeClass(order.status);
   
   container.innerHTML = 
-    '<div class="detail-header"><button class="back-btn" id="back-to-orders-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg> Назад к заказам</button></div>' +
-    '<h1 class="detail-title">Заказ №' + escapeHtml(order.id) + '</h1>' +
+    '<div class="detail-header"><button class="back-btn" id="back-to-orders-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg> ' + escapeHtml(UI.backToOrdersBtn) + '</button></div>' +
+    '<h1 class="detail-title">' + escapeHtml(UI.orderDetailPrefix) + escapeHtml(order.id) + '</h1>' +
     '<div class="order-detail-card">' +
-      '<div class="order-detail-row"><span class="order-detail-label">📅 Дата</span><span class="order-detail-value">' + escapeHtml(order.date) + '</span></div>' +
-      '<div class="order-detail-row"><span class="order-detail-label">📦 Товар</span><span class="order-detail-value">' + escapeHtml(order.product) + '</span></div>' +
-      '<div class="order-detail-row"><span class="order-detail-label">📏 Размер</span><span class="order-detail-value">' + escapeHtml(order.size) + '</span></div>' +
-      '<div class="order-detail-row"><span class="order-detail-label">📌 Статус</span><span class="order-detail-value"><span class="badge ' + badgeClass + '">' + escapeHtml(order.status) + '</span></span></div>' +
-      '<div class="order-detail-row"><span class="order-detail-label">👤 Имя</span><span class="order-detail-value">' + escapeHtml(order.name) + '</span></div>' +
-      '<div class="order-detail-row"><span class="order-detail-label">📱 Телефон</span><span class="order-detail-value">' + escapeHtml(order.phone) + '</span></div>' +
-      '<div class="order-detail-row"><span class="order-detail-label">📍 Адрес</span><span class="order-detail-value">' + escapeHtml(order.address) + '</span></div>' +
-      '<div class="order-detail-row"><span class="order-detail-label">💰 Сумма</span><span class="order-detail-value" style="font-size: 18px; font-weight: 700; color: var(--accent);">' + formatPrice(order.total) + '</span></div>' +
+      '<div class="order-detail-row"><span class="order-detail-label">' + escapeHtml(UI.detailDate) + '</span><span class="order-detail-value">' + escapeHtml(order.date) + '</span></div>' +
+      '<div class="order-detail-row"><span class="order-detail-label">' + escapeHtml(UI.detailProduct) + '</span><span class="order-detail-value">' + escapeHtml(order.product) + '</span></div>' +
+      '<div class="order-detail-row"><span class="order-detail-label">' + escapeHtml(UI.detailSize) + '</span><span class="order-detail-value">' + escapeHtml(order.size) + '</span></div>' +
+      '<div class="order-detail-row"><span class="order-detail-label">' + escapeHtml(UI.detailStatus) + '</span><span class="order-detail-value"><span class="badge ' + badgeClass + '">' + escapeHtml(order.status) + '</span></span></div>' +
+      '<div class="order-detail-row"><span class="order-detail-label">' + escapeHtml(UI.detailName) + '</span><span class="order-detail-value">' + escapeHtml(order.name) + '</span></div>' +
+      '<div class="order-detail-row"><span class="order-detail-label">' + escapeHtml(UI.detailPhone) + '</span><span class="order-detail-value">' + escapeHtml(order.phone) + '</span></div>' +
+      '<div class="order-detail-row"><span class="order-detail-label">' + escapeHtml(UI.detailAddress) + '</span><span class="order-detail-value">' + escapeHtml(order.address) + '</span></div>' +
+      '<div class="order-detail-row"><span class="order-detail-label">' + escapeHtml(UI.detailSum) + '</span><span class="order-detail-value" style="font-size: 18px; font-weight: 700; color: var(--accent);">' + formatPrice(order.total) + '</span></div>' +
     '</div>' +
     '<button class="btn-contact" id="contact-manager-btn">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-      'Написать менеджеру' +
+      escapeHtml(UI.contactManagerBtn) +
     '</button>';
   
   document.getElementById("back-to-orders-btn").addEventListener("click", () => switchScreen("orders"));
@@ -852,8 +1012,7 @@ function renderOrderDetail(order) {
 
 function openManagerChat() {
   const cleanPhone = STORE_CONFIG.telegram.managerPhone.replace(/[^0-9+]/g, '');
-  const link = 'https://t.me/' + cleanPhone;
-  openLink(link);
+  openLink('https://t.me/' + cleanPhone);
 }
 
 function openLink(link) {
@@ -876,7 +1035,6 @@ function openDetail(id) {
 function renderDetail() {
   const p = products.find(x => x.id === state.detailId);
   if (!p) return;
-  const fav = isFavorite(p.id);
   const container = document.getElementById("detail-content");
   const isAvailable = !p.status || /налич|available|да|yes/i.test(p.status);
   
@@ -889,13 +1047,12 @@ function renderDetail() {
 
   let sizesHTML = '';
   if (hasMultipleSizes) {
-    sizesHTML = '<div class="sizes-label">Размер</div><div class="sizes" id="sizes-row">' + 
+    sizesHTML = '<div class="sizes-label">' + escapeHtml(UI.sizeLabel) + '</div><div class="sizes" id="sizes-row">' + 
       p.sizes.map(s => '<button class="size-chip" data-size="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>').join("") + '</div>';
   } else {
-    sizesHTML = '<div class="sizes-label">Размер</div><div class="sizes"><span class="size-chip active" style="cursor: default;">' + escapeHtml(p.sizes[0]) + '</span></div>';
+    sizesHTML = '<div class="sizes-label">' + escapeHtml(UI.sizeLabel) + '</div><div class="sizes"><span class="size-chip active" style="cursor: default;">' + escapeHtml(p.sizes[0]) + '</span></div>';
   }
 
-  // 🔥 ИСПРАВЛЕНИЕ: Точки вынесены в отдельный контейнер .carousel-container
   const urls = p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls : [];
   let carouselHTML = '';
   if (urls.length > 0) {
@@ -904,20 +1061,18 @@ function renderDetail() {
     urls.forEach((url) => {
       carouselHTML += '<div class="carousel-item"><img src="' + escapeHtml(url) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'"/></div>';
     });
-    carouselHTML += '</div>'; // закрываем карусель
-    // 🔥 Точки теперь ВНЕ прокручиваемой карусели
+    carouselHTML += '</div>';
     carouselHTML += '<div class="carousel-dots" id="carousel-dots">';
     urls.forEach((_, index) => {
       carouselHTML += '<div class="carousel-dot ' + (index === 0 ? 'active' : '') + '" data-index="' + index + '"></div>';
     });
-    carouselHTML += '</div>'; // закрываем точки
-    carouselHTML += '</div>'; // закрываем carousel-container
+    carouselHTML += '</div></div>';
   } else {
     carouselHTML = '<div class="carousel-container"><div class="detail-img-carousel"><div class="carousel-item"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="' + (p.color || "#e5e5e5") + '"/></svg></div></div></div>';
   }
 
   container.innerHTML = 
-    '<div class="detail-header"><button class="back-btn" id="back-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg> Назад</button></div>' +
+    '<div class="detail-header"><button class="back-btn" id="back-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg> ' + escapeHtml(UI.backBtn) + '</button></div>' +
     carouselHTML +
     '<h1 class="detail-title">' + escapeHtml(p.name) + '</h1>' +
     '<div class="detail-price">' + formatPrice(p.price) + '</div>' +
@@ -926,15 +1081,14 @@ function renderDetail() {
     '<div class="actions">' +
       '<button class="btn btn-secondary" id="contact-manager-detail-btn">' +
         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-        'Менеджер' +
+        escapeHtml(UI.managerBtn) +
       '</button>' +
-      '<button class="btn btn-primary" id="order-btn" ' + (isAvailable ? '' : 'disabled') + '>' + (isAvailable ? 'Заказать' : 'Нет в наличии') + '</button>' +
+      '<button class="btn btn-primary" id="order-btn" ' + (isAvailable ? '' : 'disabled') + '>' + (isAvailable ? escapeHtml(UI.orderBtn) : escapeHtml(UI.outOfStockBtn)) + '</button>' +
     '</div>';
 
   document.getElementById("back-btn").addEventListener("click", () => switchScreen("catalog"));
   document.getElementById("contact-manager-detail-btn").addEventListener("click", openManagerChat);
 
-  // 🔥 ИСПРАВЛЕНИЕ: Слушаем scroll у карусели, а точки обновляем отдельно
   const carousel = document.getElementById("detail-carousel");
   const dotsContainer = document.getElementById("carousel-dots");
   if (carousel && dotsContainer && urls.length > 0) {
@@ -959,7 +1113,6 @@ function renderDetail() {
       }
     }, { passive: true });
     
-    // Инициализация
     updateActiveDot();
   }
 
@@ -976,7 +1129,7 @@ function renderDetail() {
   document.getElementById("order-btn").addEventListener("click", () => {
     if (!isAvailable) return;
     if (hasMultipleSizes && !state.selectedSize) {
-      alert("Пожалуйста, выберите размер");
+      alert(UI.selectSizeAlert);
       return;
     }
     openOrderModal(p);
@@ -1002,7 +1155,7 @@ document.getElementById("order-submit").addEventListener("click", () => {
   const name = document.getElementById("order-name").value.trim();
   const phone = document.getElementById("order-phone").value.trim();
   const address = document.getElementById("order-address").value.trim();
-  if (!name || !phone || !address) { alert("Пожалуйста, заполните все поля"); return; }
+  if (!name || !phone || !address) { alert(UI.requiredFieldsAlert); return; }
   const p = products.find(x => x.id === state.detailId); if (!p) return;
   
   currentOrder = { 
@@ -1011,7 +1164,7 @@ document.getElementById("order-submit").addEventListener("click", () => {
     product: p.name, 
     size: state.selectedSize, 
     total: p.price + DELIVERY, 
-    status: "Ожидает подтверждения оплаты", 
+    status: UI.statusPending, 
     name, phone, address,
     telegramId: currentUser ? currentUser.id : null,
     username: currentUser ? currentUser.username : null
@@ -1047,7 +1200,9 @@ document.querySelectorAll(".copy-btn").forEach(btn => {
 
 document.getElementById("confirm-payment-btn").addEventListener("click", async () => {
   if (!currentOrder) return;
-  const btn = document.getElementById("confirm-payment-btn"); btn.disabled = true; btn.textContent = "Отправка...";
+  const btn = document.getElementById("confirm-payment-btn"); 
+  btn.disabled = true; 
+  btn.textContent = UI.sendingText;
   try {
     const response = await fetch(GAS_WEB_APP_URL, { 
       method: "POST", 
@@ -1056,20 +1211,25 @@ document.getElementById("confirm-payment-btn").addEventListener("click", async (
     });
     if (!response.ok) throw new Error("HTTP " + response.status);
     const result = await response.json();
-    if (result.result !== "success") throw new Error(result.message || "Ошибка сервера");
+    if (result.result !== "success") throw new Error(result.message || UI.serverError);
     saveOrder(currentOrder); renderOrders(); showPaymentSuccess();
   } catch (err) {
-    currentOrder.status = "Ошибка отправки"; 
+    currentOrder.status = UI.statusError; 
     saveOrder(currentOrder); renderOrders();
-    alert("⚠️ Заказ сохранен локально, но уведомление не отправлено.\n\nДетали: " + err.message);
+    alert(UI.errorSendingTitle + "\n\n" + UI.errorSendingText + err.message + UI.errorChecklist);
     showPaymentSuccess();
-  } finally { btn.disabled = false; btn.textContent = "Я оплатил"; }
+  } finally { 
+    btn.disabled = false; 
+    btn.textContent = UI.payBtn; 
+  }
 });
 
 document.getElementById("payment-contact-manager-btn").addEventListener("click", openManagerChat);
 document.getElementById("success-contact-manager-btn").addEventListener("click", openManagerChat);
 
-document.getElementById("cancel-payment-btn").addEventListener("click", () => { if (confirm("Отменить заказ?")) { currentOrder = null; switchScreen("catalog"); } });
+document.getElementById("cancel-payment-btn").addEventListener("click", () => { 
+  if (confirm(UI.cancelConfirm)) { currentOrder = null; switchScreen("catalog"); } 
+});
 document.getElementById("back-to-catalog-btn").addEventListener("click", () => { currentOrder = null; switchScreen("catalog"); });
 
 function switchScreen(name, updateNav) {
@@ -1112,17 +1272,20 @@ adminModalOverlay.addEventListener("click", (e) => { if (e.target.id === "admin-
 
 function renderAdminProductList() {
   adminProductList.innerHTML = "";
-  if (products.length === 0) { adminProductList.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">Товаров нет</div>'; return; }
+  if (products.length === 0) { 
+    adminProductList.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">' + escapeHtml(UI.adminNoProducts) + '</div>'; 
+    return; 
+  }
   products.forEach(p => {
     const item = document.createElement("div"); item.className = "admin-product-item";
-    item.innerHTML = '<div class="admin-product-info"><div class="admin-product-name">' + escapeHtml(p.name) + '</div><div class="admin-product-price">' + formatPrice(p.price) + ' · ' + escapeHtml(p.category) + '</div></div><button class="btn-delete" data-id="' + p.id + '">Скрыть</button>';
+    item.innerHTML = '<div class="admin-product-info"><div class="admin-product-name">' + escapeHtml(p.name) + '</div><div class="admin-product-price">' + formatPrice(p.price) + ' · ' + escapeHtml(p.category) + '</div></div><button class="btn-delete" data-id="' + p.id + '">' + escapeHtml(UI.adminHideBtn) + '</button>';
     adminProductList.appendChild(item);
   });
   adminProductList.querySelectorAll(".btn-delete").forEach(btn => {
     btn.addEventListener("click", async () => {
-      if (!confirm("Скрыть этот товар из каталога?")) return;
+      if (!confirm(UI.adminHideConfirm)) return;
       const id = btn.dataset.id;
-      btn.disabled = true; btn.textContent = "...";
+      btn.disabled = true; btn.textContent = UI.adminAddProcessing;
       try {
         const response = await fetch(GAS_WEB_APP_URL, { method: "POST", body: JSON.stringify({ action: "delete_product", id: parseInt(id) }) });
         if (!response.ok) throw new Error("HTTP " + response.status);
@@ -1130,9 +1293,9 @@ function renderAdminProductList() {
         if (result.result === "success") { 
           await loadProductsFromSheet(); 
           renderAdminProductList(); 
-        } else alert("Ошибка: " + result.message);
-      } catch (err) { alert("Ошибка сети: " + err.message); }
-      finally { btn.disabled = false; btn.textContent = "Скрыть"; }
+        } else alert(UI.serverError + ": " + result.message);
+      } catch (err) { alert(UI.networkError + err.message); }
+      finally { btn.disabled = false; btn.textContent = UI.adminHideBtn; }
     });
   });
 }
@@ -1143,7 +1306,7 @@ const previewContainer = document.getElementById("image-preview");
 imageInput.addEventListener("change", async (e) => {
   const files = Array.from(e.target.files);
   if (selectedImagesBase64.length + files.length > 10) {
-    alert("Можно загрузить максимум 10 фотографий.");
+    alert(UI.photosMaxAlert);
     return;
   }
 
@@ -1204,7 +1367,8 @@ function compressImage(file) {
 adminAddForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = adminAddForm.querySelector("button[type='submit']");
-  btn.disabled = true; btn.textContent = "Загрузка фото и добавление...";
+  const originalText = btn.textContent;
+  btn.disabled = true; btn.textContent = UI.adminAdding;
   
   const category = document.getElementById("admin-prod-category").value.trim();
   
@@ -1225,16 +1389,16 @@ adminAddForm.addEventListener("submit", async (e) => {
     if (!response.ok) throw new Error("HTTP " + response.status);
     const result = await response.json();
     if (result.result === "success") {
-      alert("✅ Товар успешно добавлен в таблицу!");
+      alert(UI.adminSuccess);
       adminAddForm.reset();
       selectedImagesBase64 = [];
       renderImagePreview();
       await loadProductsFromSheet();
       fillCategories();
       renderAdminProductList();
-    } else alert("Ошибка: " + result.message);
-  } catch (err) { alert("Ошибка сети: " + err.message); }
-  finally { btn.disabled = false; btn.textContent = "➕ Добавить товар в таблицу"; }
+    } else alert(UI.serverError + ": " + result.message);
+  } catch (err) { alert(UI.networkError + err.message); }
+  finally { btn.disabled = false; btn.textContent = originalText; }
 });
 
 (function initTG() {
