@@ -317,7 +317,7 @@
         </div>
       </div>
       <button class="btn-contact" id="payment-contact-manager-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         Есть вопросы? Написать менеджеру
       </button>
       <div class="payment-actions">
@@ -832,7 +832,6 @@ function renderOrderDetail(order) {
   document.getElementById("contact-manager-btn").addEventListener("click", openManagerChat);
 }
 
-// 🔥 ИСПРАВЛЕНИЕ 1: Открытие чата через номер телефона
 function openManagerChat() {
   const cleanPhone = STORE_CONFIG.telegram.managerPhone.replace(/[^0-9+]/g, '');
   const link = 'https://t.me/' + cleanPhone;
@@ -912,27 +911,32 @@ function renderDetail() {
   document.getElementById("back-btn").addEventListener("click", () => switchScreen("catalog"));
   document.getElementById("contact-manager-detail-btn").addEventListener("click", openManagerChat);
 
-  // 🔥 ИСПРАВЛЕНИЕ 2: Используем IntersectionObserver для надёжного определения активного фото
+  // 🔥 ИСПРАВЛЕНИЕ: Надёжное переключение точек через scroll event
   const carousel = document.getElementById("detail-carousel");
   if (carousel && urls.length > 0) {
-    const items = carousel.querySelectorAll(".carousel-item");
     const dots = carousel.querySelectorAll(".carousel-dot");
+    let ticking = false;
     
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-          const index = Array.from(items).indexOf(entry.target);
-          dots.forEach((dot, idx) => {
-            dot.classList.toggle("active", idx === index);
-          });
-        }
+    const updateActiveDot = () => {
+      const scrollLeft = carousel.scrollLeft;
+      const itemWidth = carousel.offsetWidth;
+      if (itemWidth === 0) return;
+      const activeIndex = Math.round(scrollLeft / itemWidth);
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === activeIndex);
       });
-    }, {
-      root: carousel,
-      threshold: [0.5]
-    });
+      ticking = false;
+    };
     
-    items.forEach(item => observer.observe(item));
+    carousel.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(updateActiveDot);
+        ticking = true;
+      }
+    }, { passive: true });
+    
+    // Инициализация
+    updateActiveDot();
   }
 
   if (hasMultipleSizes) {
