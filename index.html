@@ -69,33 +69,61 @@
   .loader { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; color: var(--text-muted); gap: 14px; }
   .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
   
-  /* 🔥 SKELETON ЗАГРУЗКИ */
+  /* 🔥 SKELETON — ТОЧНО ПО РАЗМЕРУ ОБЫЧНОЙ КАРТОЧКИ */
   .skeleton-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding-top: 8px;
   }
   .skeleton-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    /* Те же размеры что у обычной карточки */
   }
   .skeleton-img {
-    width: 100%; aspect-ratio: 1 / 1;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* ТОЧНО как .card-img */
     background: linear-gradient(90deg, var(--badge-bg) 25%, var(--border) 50%, var(--badge-bg) 75%);
     background-size: 200% 100%;
     animation: skeleton-shimmer 1.5s infinite;
   }
-  .skeleton-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .skeleton-body {
+    padding: 10px 12px 12px; /* ТОЧНО как .card-body */
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* ТОЧНО как .card-body */
+    flex: 1;
+  }
   .skeleton-line {
-    height: 12px; border-radius: 6px;
+    height: 12px;
+    border-radius: 6px;
     background: linear-gradient(90deg, var(--badge-bg) 25%, var(--border) 50%, var(--badge-bg) 75%);
     background-size: 200% 100%;
     animation: skeleton-shimmer 1.5s infinite;
   }
   .skeleton-line.short { width: 60%; }
-  .skeleton-line.medium { width: 80%; }
-  .skeleton-line.price { width: 40%; height: 16px; margin-top: 4px; }
+  .skeleton-line.medium { width: 85%; }
+  .skeleton-line.sizes { width: 70%; height: 11px; margin-top: 2px; }
+  .skeleton-line.price { width: 45%; height: 15px; margin-top: 4px; }
   @keyframes skeleton-shimmer {
     0% { background-position: 200% 0; }
     100% { background-position: -200% 0; }
+  }
+  
+  /* 🔥 НАДПИСЬ "ЕЩЁ ЧУТЬ-ЧУТЬ..." */
+  .slow-load-hint {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease;
   }
   
   .catalog-error {
@@ -146,19 +174,8 @@
   .empty h3 { margin: 0 0 6px; font-size: 17px; color: var(--text); font-weight: 600; }
   .empty p { margin: 0; font-size: 14px; }
   
-  /* 🔥 Индикатор подгрузки */
-  .load-more-trigger {
-    grid-column: 1 / -1;
-    display: flex; justify-content: center;
-    padding: 20px 0;
-  }
-  .load-more-spinner {
-    width: 24px; height: 24px;
-    border: 2px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
+  .load-more-trigger { grid-column: 1 / -1; display: flex; justify-content: center; padding: 20px 0; }
+  .load-more-spinner { width: 24px; height: 24px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
   
   .orders-list { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
   .order-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; cursor: pointer; transition: transform .15s; }
@@ -493,6 +510,7 @@ const STORE_CONFIG = {
     emptyOrdersTitle: "Заказов пока нет",
     emptyOrdersText: "Ваши оформленные заказы появятся здесь",
     catalogLoading: "Загружаем товары…",
+    catalogSlowLoad: "Еще чуть-чуть...",
     catalogErrorTitle: "Каталог не загрузился",
     catalogErrorText: "Попробуйте позже или проверьте подключение к интернету",
     catalogErrorButton: "Попробовать снова",
@@ -591,11 +609,17 @@ const CACHE_KEY = STORAGE_PREFIX + "products_cache";
 const CACHE_TIME_KEY = STORAGE_PREFIX + "products_cache_time";
 const CACHE_MAX_AGE = 5 * 60 * 1000;
 
+// 🔥 НАСТРОЙКИ ТАЙМАУТОВ
+const LOAD_TIMEOUT_MS = 15000; // 15 секунд — таймаут загрузки CSV
+const SLOW_LOAD_HINT_MS = 5000; // 5 секунд — показать "Еще чуть-чуть..."
+
 // 🔥 НАСТРОЙКИ ЛЕНИВОЙ ЗАГРУЗКИ
-const CARDS_PER_CHUNK = 8; // Сколько карточек рендерим за раз
-let currentChunkIndex = 0; // Сколько карточек уже отрендерено
-let filteredProductsCache = []; // Кэш отфильтрованных товаров
-let loadMoreObserver = null; // IntersectionObserver для подгрузки
+const CARDS_PER_CHUNK = 8;
+let currentChunkIndex = 0;
+let filteredProductsCache = [];
+let loadMoreObserver = null;
+let slowLoadTimer = null; // 🔥 Таймер для надписи "Еще чуть-чуть..."
+let currentAbortController = null; // 🔥 Для отмены загрузки
 
 let currentUser = null;
 let isAdmin = false;
@@ -625,6 +649,28 @@ function clearCache() {
     localStorage.removeItem(CACHE_KEY);
     localStorage.removeItem(CACHE_TIME_KEY);
   } catch (e) {}
+}
+
+// 🔥 ТАЙМЕР "ЕЩЁ ЧУТЬ-ЧУТЬ..."
+function startSlowLoadTimer() {
+  clearSlowLoadTimer();
+  slowLoadTimer = setTimeout(() => {
+    const grid = document.getElementById("catalog-grid");
+    // Показываем только если всё ещё скелетоны
+    if (grid && grid.querySelector('.skeleton-grid') && !grid.querySelector('.slow-load-hint')) {
+      const hint = document.createElement('div');
+      hint.className = 'slow-load-hint';
+      hint.textContent = UI.catalogSlowLoad;
+      grid.appendChild(hint);
+    }
+  }, SLOW_LOAD_HINT_MS);
+}
+
+function clearSlowLoadTimer() {
+  if (slowLoadTimer) {
+    clearTimeout(slowLoadTimer);
+    slowLoadTimer = null;
+  }
 }
 
 function applyStoreConfig() {
@@ -689,7 +735,6 @@ function applyStoreConfig() {
 }
 applyStoreConfig();
 
-const BOT_TOKEN = STORE_CONFIG.telegram.botToken;
 const ADMIN_ID = STORE_CONFIG.telegram.adminId;
 const MANAGER_ID = STORE_CONFIG.telegram.managerId;
 const GAS_WEB_APP_URL = STORE_CONFIG.sheets.gasWebAppUrl;
@@ -757,6 +802,7 @@ function updateOrders(orders) {
   localStorage.setItem(STORAGE_PREFIX + "orders", JSON.stringify(orders));
 }
 
+// 🔥 ЗАГРУЗКА С ТАЙМАУТОМ И ABORTCONTROLLER
 async function loadProductsFromSheet(forceRefresh = false) {
   if (!forceRefresh) {
     const cached = loadFromCache();
@@ -796,19 +842,36 @@ async function refreshFromServerInBackground() {
   }
 }
 
+// 🔥 ОСНОВНАЯ ЗАГРУЗКА С ТАЙМАУТОМ
 async function refreshFromServer() {
   dataError = null;
-  renderSkeleton(); // 🔥 Показываем skeleton вместо спиннера
+  renderSkeleton();
+  startSlowLoadTimer(); // 🔥 Запускаем таймер "Еще чуть-чуть..."
+  
+  // 🔥 Отменяем предыдущую загрузку, если была
+  if (currentAbortController) {
+    currentAbortController.abort();
+  }
+  currentAbortController = new AbortController();
+  const signal = currentAbortController.signal;
+  
+  // 🔥 Таймаут через AbortController
+  const timeoutId = setTimeout(() => currentAbortController.abort(), LOAD_TIMEOUT_MS);
   
   try {
     const url = SHEET_CSV_URL + "&t=" + Date.now();
-    const resp = await fetch(url, { cache: "no-store" });
+    const resp = await fetch(url, { cache: "no-store", signal });
+    clearTimeout(timeoutId);
+    
     if (!resp.ok) throw new Error("HTTP " + resp.status);
     const text = await resp.text();
     if (text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) {
       throw new Error("Таблица не опубликована");
     }
     const newProducts = parseProductsFromCSV(text);
+    
+    clearSlowLoadTimer(); // 🔥 Убираем таймер
+    
     if (newProducts.length === 0) {
       products = [];
       dataLoaded = true;
@@ -824,8 +887,17 @@ async function refreshFromServer() {
     fillCategories();
     renderCatalog();
   } catch (err) {
-    console.error("Sheet load error:", err);
-    dataError = err.message || "Ошибка загрузки";
+    clearTimeout(timeoutId);
+    clearSlowLoadTimer();
+    
+    if (err.name === 'AbortError') {
+      console.error("Загрузка прервана по таймауту");
+      dataError = "Превышено время ожидания";
+    } else {
+      console.error("Sheet load error:", err);
+      dataError = err.message || "Ошибка загрузки";
+    }
+    
     dataLoaded = true;
     const cached = loadFromCache();
     if (cached && cached.length > 0) {
@@ -837,6 +909,8 @@ async function refreshFromServer() {
       products = [];
       renderCatalog();
     }
+  } finally {
+    currentAbortController = null;
   }
 }
 
@@ -888,7 +962,6 @@ function randomColor(seed) {
   return "hsl(" + (h % 360) + ", 35%, 55%)";
 }
 
-// 🔥 В КАРТОЧКАХ КАТАЛОГА — ТОЛЬКО ПЕРВОЕ ФОТО
 function productImageHTML(p, priority = "auto") {
   const urls = p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls : [];
   if (urls.length > 0) {
@@ -927,7 +1000,6 @@ function fillCategories() {
   if (cats.includes(current)) sel.value = current; else sel.value = "all";
 }
 
-// 🔥 SKELETON ЗАГРУЗКИ
 function renderSkeleton() {
   const grid = document.getElementById("catalog-grid");
   let html = '<div class="skeleton-grid">';
@@ -937,16 +1009,12 @@ function renderSkeleton() {
       '<div class="skeleton-body">' +
         '<div class="skeleton-line medium"></div>' +
         '<div class="skeleton-line short"></div>' +
+        '<div class="skeleton-line sizes"></div>' +
         '<div class="skeleton-line price"></div>' +
       '</div></div>';
   }
   html += '</div>';
   grid.innerHTML = html;
-}
-
-function renderLoader() { 
-  document.getElementById("catalog-grid").innerHTML = 
-    '<div class="loader" style="grid-column: 1/-1;"><div class="spinner"></div><div>' + UI.catalogLoading + '</div></div>'; 
 }
 
 function renderError() {
@@ -992,9 +1060,8 @@ function showBackgroundUpdateIndicator(text, isError = false) {
   setTimeout(() => { indicator.classList.remove("show"); }, 2500);
 }
 
-// 🔥 КАРТОЧКА — ТОЛЬКО ПЕРВОЕ ФОТО
 function cardHTML(p, index) {
-  const isFirstVisible = index < 4; // Первые 4 карточки грузим с высоким приоритетом
+  const isFirstVisible = index < 4;
   const priority = isFirstVisible ? "high" : "auto";
   return '<div class="card" data-id="' + p.id + '" style="animation-delay: ' + (index % CARDS_PER_CHUNK) * 0.05 + 's">' +
     '<div class="card-img">' + productImageHTML(p, priority) + statusBadgeHTML(p.status) + '<button class="fav-btn ' + (isFavorite(p.id) ? 'active' : '') + '" data-fav="' + p.id + '">' + heartSVG() + '</button></div>' +
@@ -1006,7 +1073,6 @@ function cardHTML(p, index) {
     '</div></div>';
 }
 
-// 🔥 ФИЛЬТРАЦИЯ + КЭШИРОВАНИЕ РЕЗУЛЬТАТА
 function getFilteredProducts() {
   const q = state.search.trim().toLowerCase(); 
   const cat = state.category;
@@ -1017,11 +1083,9 @@ function getFilteredProducts() {
   });
 }
 
-// 🔥 ПОРЦИОННЫЙ РЕНДЕРИНГ + INFINITE SCROLL
 function renderCatalog() {
   const grid = document.getElementById("catalog-grid");
   
-  // Отключаем старый observer
   if (loadMoreObserver) {
     loadMoreObserver.disconnect();
     loadMoreObserver = null;
@@ -1029,8 +1093,11 @@ function renderCatalog() {
   
   if (!dataLoaded) { 
     renderSkeleton(); 
+    startSlowLoadTimer();
     return; 
   }
+  
+  clearSlowLoadTimer();
   
   if (dataError && products.length === 0) {
     renderError();
@@ -1051,14 +1118,10 @@ function renderCatalog() {
     return;
   }
   
-  // Рендерим первую порцию
   loadNextChunk();
-  
-  // Настраиваем observer для подгрузки следующих порций
   setupLoadMoreObserver();
 }
 
-// 🔥 РЕНДЕР СЛЕДУЮЩЕЙ ПОРЦИИ КАРТОЧЕК
 function loadNextChunk() {
   const grid = document.getElementById("catalog-grid");
   const start = currentChunkIndex;
@@ -1071,14 +1134,12 @@ function loadNextChunk() {
     html += cardHTML(filteredProductsCache[i], i);
   }
   
-  // Удаляем старый триггер, если есть
   const oldTrigger = document.getElementById("load-more-trigger");
   if (oldTrigger) oldTrigger.remove();
   
   grid.insertAdjacentHTML("beforeend", html);
   currentChunkIndex = end;
   
-  // Если есть ещё карточки — добавляем триггер
   if (currentChunkIndex < filteredProductsCache.length) {
     const trigger = document.createElement("div");
     trigger.id = "load-more-trigger";
@@ -1086,22 +1147,18 @@ function loadNextChunk() {
     trigger.innerHTML = '<div class="load-more-spinner"></div>';
     grid.appendChild(trigger);
     
-    // Наблюдаем за триггером
     if (loadMoreObserver) {
       loadMoreObserver.observe(trigger);
     }
   }
   
-  // Навешиваем обработчики на новые карточки
   bindCardEvents(grid);
 }
 
-// 🔥 INTERSECTION OBSERVER ДЛЯ АВТОПОДГРУЗКИ
 function setupLoadMoreObserver() {
   loadMoreObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        // Используем requestIdleCallback для плавности
         if (window.requestIdleCallback) {
           requestIdleCallback(() => loadNextChunk(), { timeout: 200 });
         } else {
@@ -1110,13 +1167,13 @@ function setupLoadMoreObserver() {
       }
     });
   }, {
-    rootMargin: "200px" // Начинаем грузить заранее, за 200px до конца
+    rootMargin: "200px"
   });
 }
 
 function bindCardEvents(root) {
   root.querySelectorAll(".card").forEach(el => {
-    if (el.dataset.bound) return; // 🔥 Избегаем повторного навешивания
+    if (el.dataset.bound) return;
     el.dataset.bound = "true";
     el.addEventListener("click", (e) => { 
       if (e.target.closest(".fav-btn")) return; 
@@ -1285,14 +1342,12 @@ function renderDetail() {
     sizesHTML = '<div class="sizes-label">' + escapeHtml(UI.sizeLabel) + '</div><div class="sizes"><span class="size-chip active" style="cursor: default;">' + escapeHtml(p.sizes[0]) + '</span></div>';
   }
 
-  // 🔥 В ДЕТАЛЯХ ТОВАРА — ВСЕ ФОТО С ЛЕНИВОЙ ЗАГРУЗКОЙ
   const urls = p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls : [];
   let carouselHTML = '';
   if (urls.length > 0) {
     carouselHTML = '<div class="carousel-container">';
     carouselHTML += '<div class="detail-img-carousel" id="detail-carousel">';
     urls.forEach((url, idx) => {
-      // 🔥 Первое фото грузим сразу, остальные — лениво
       const loadingAttr = idx === 0 ? 'eager' : 'lazy';
       const priorityAttr = idx === 0 ? ' fetchpriority="high"' : '';
       carouselHTML += '<div class="carousel-item"><img src="' + escapeHtml(url) + '" alt="' + escapeHtml(p.name) + '" loading="' + loadingAttr + '" decoding="async"' + priorityAttr + ' onerror="this.style.display=\'none\'"/></div>';
@@ -1524,18 +1579,52 @@ function renderAdminProductList() {
   adminProductList.querySelectorAll(".btn-delete").forEach(btn => {
     btn.addEventListener("click", async () => {
       if (!confirm(UI.adminHideConfirm)) return;
-      const id = btn.dataset.id;
+      const id = parseInt(btn.dataset.id);
       btn.disabled = true; btn.textContent = UI.adminAddProcessing;
+      
+      // 🔥 МГНОВЕННОЕ ЛОКАЛЬНОЕ УДАЛЕНИЕ
+      const productToRemove = products.find(p => p.id === id);
+      if (productToRemove) {
+        products = products.filter(p => p.id !== id);
+        saveToCache();
+        fillCategories();
+        renderCatalog();
+        renderAdminProductList();
+      }
+      
       try {
-        const response = await fetch(GAS_WEB_APP_URL, { method: "POST", body: JSON.stringify({ action: "delete_product", id: parseInt(id) }) });
+        const response = await fetch(GAS_WEB_APP_URL, { method: "POST", body: JSON.stringify({ action: "delete_product", id: id }) });
         if (!response.ok) throw new Error("HTTP " + response.status);
         const result = await response.json();
-        if (result.result === "success") { 
-          await loadProductsFromSheet(true);
-          renderAdminProductList(); 
-        } else alert(UI.serverError + ": " + result.message);
-      } catch (err) { alert(UI.networkError + err.message); }
-      finally { btn.disabled = false; btn.textContent = UI.adminHideBtn; }
+        if (result.result === "success") {
+          showBackgroundUpdateIndicator("Товар скрыт");
+        } else {
+          // Откат, если сервер отклонил
+          if (productToRemove) {
+            products.push(productToRemove);
+            products.sort((a, b) => a.id - b.id);
+            saveToCache();
+            fillCategories();
+            renderCatalog();
+            renderAdminProductList();
+          }
+          alert(UI.serverError + ": " + result.message);
+        }
+      } catch (err) {
+        // Откат при ошибке сети
+        if (productToRemove) {
+          products.push(productToRemove);
+          products.sort((a, b) => a.id - b.id);
+          saveToCache();
+          fillCategories();
+          renderCatalog();
+          renderAdminProductList();
+        }
+        alert(UI.networkError + err.message);
+      } finally { 
+        btn.disabled = false; 
+        btn.textContent = UI.adminHideBtn; 
+      }
     });
   });
 }
@@ -1607,30 +1696,61 @@ adminAddForm.addEventListener("submit", async (e) => {
   const btn = adminAddForm.querySelector("button[type='submit']");
   const originalText = btn.textContent;
   btn.disabled = true; btn.textContent = UI.adminAdding;
+  
   const category = document.getElementById("admin-prod-category").value.trim();
+  const name = document.getElementById("admin-prod-name").value.trim();
+  const price = parseInt(document.getElementById("admin-prod-price").value) || 0;
+  const sizes = document.getElementById("admin-prod-sizes").value.trim();
+  const status = document.getElementById("admin-prod-status").value;
+  const description = document.getElementById("admin-prod-desc").value.trim();
+  
   const payload = {
     action: "add_product",
-    name: document.getElementById("admin-prod-name").value.trim(),
+    name: name,
     category: category,
-    price: parseInt(document.getElementById("admin-prod-price").value) || 0,
-    sizes: document.getElementById("admin-prod-sizes").value.trim(),
+    price: price,
+    sizes: sizes,
     imagesBase64: selectedImagesBase64,
-    status: document.getElementById("admin-prod-status").value,
-    description: document.getElementById("admin-prod-desc").value.trim(),
-    color: randomColor(document.getElementById("admin-prod-name").value.trim())
+    status: status,
+    description: description,
+    color: randomColor(name)
   };
+  
   try {
     const response = await fetch(GAS_WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
     if (!response.ok) throw new Error("HTTP " + response.status);
     const result = await response.json();
     if (result.result === "success") {
+      // 🔥 МГНОВЕННОЕ ЛОКАЛЬНОЕ ДОБАВЛЕНИЕ
+      const newProduct = {
+        id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+        name: name,
+        category: category || "Без категории",
+        price: price,
+        sizes: sizes ? sizes.split(/[;,\n]/).map(s => s.trim()).filter(Boolean) : ["—"],
+        description: description,
+        imageUrls: [], // Фото ещё загрузятся на сервер, локально пока пусто
+        status: status,
+        color: payload.color,
+        source: "sheet"
+      };
+      
+      products.push(newProduct);
+      saveToCache();
+      fillCategories();
+      renderCatalog();
+      
       alert(UI.adminSuccess);
       adminAddForm.reset();
       selectedImagesBase64 = [];
       renderImagePreview();
-      await loadProductsFromSheet(true);
-      fillCategories();
       renderAdminProductList();
+      
+      showBackgroundUpdateIndicator("Товар добавлен");
+      
+      // 🔥 ФОНОВАЯ СИНХРОНИЗАЦИЯ — получаем актуальные данные с сервера
+      // чтобы подтянуть реальные ID и URL фото
+      refreshFromServerInBackground();
     } else alert(UI.serverError + ": " + result.message);
   } catch (err) { alert(UI.networkError + err.message); }
   finally { btn.disabled = false; btn.textContent = originalText; }
