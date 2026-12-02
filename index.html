@@ -98,6 +98,7 @@
   .btn-link { background: none; border: none; color: var(--accent); font-weight: 500; font-size: 14px; cursor: pointer; padding: 6px 0; }
   .detail-header { display: flex; align-items: center; padding: 10px 0; gap: 10px; }
   .back-btn { background: none; border: none; color: var(--accent); font-size: 15px; font-weight: 500; cursor: pointer; padding: 6px 4px; display: flex; align-items: center; gap: 4px; }
+  
   .detail-img-carousel {
     width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius); overflow: hidden;
     background: #f5f5f5; margin-bottom: 16px; position: relative;
@@ -106,9 +107,24 @@
   .detail-img-carousel::-webkit-scrollbar { display: none; }
   .carousel-item { flex: 0 0 100%; scroll-snap-align: center; width: 100%; aspect-ratio: 1 / 1; position: relative; }
   .carousel-item img, .carousel-item svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .carousel-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
-  .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); border: 1px solid rgba(0,0,0,0.2); }
-  .carousel-dot.active { background: #fff; transform: scale(1.2); }
+  
+  /* 🔥 УЛУЧШЕННЫЕ ТОЧКИ КАРУСЕЛИ */
+  .carousel-dots {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 5;
+    background: rgba(0, 0, 0, 0.35); padding: 6px 12px; border-radius: 20px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .carousel-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5); border: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .carousel-dot.active {
+    width: 24px; border-radius: 10px;
+    background: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
   .detail-title { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
   .detail-price { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
   .detail-desc { color: var(--text); font-size: 14px; line-height: 1.6; margin: 0 0 18px; white-space: pre-line; }
@@ -201,14 +217,56 @@
   .refresh-statuses-btn { background: var(--badge-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
   .refresh-statuses-btn:active { background: var(--border); }
   .refresh-statuses-btn svg { width: 14px; height: 14px; }
-  .image-preview-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .image-preview-item { width: 60px; height: 60px; border-radius: 8px; overflow: hidden; position: relative; border: 1px solid var(--border); }
+  
+  /* 🔥 УЛУЧШЕННАЯ ЗОНА ЗАГРУЗКИ ФОТО В АДМИНКЕ */
+  .custom-file-upload {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--surface);
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .custom-file-upload:hover {
+    border-color: var(--accent);
+    background: rgba(90, 0, 10, 0.03);
+    color: var(--accent);
+  }
+  .custom-file-upload svg {
+    width: 32px; height: 32px; opacity: 0.6;
+  }
+  #admin-prod-images { display: none; }
+  
+  .image-preview-container {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
+  }
+  .image-preview-item {
+    width: 70px; height: 70px; border-radius: 12px; overflow: hidden;
+    position: relative; border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+  }
+  .image-preview-item:hover { transform: translateY(-2px); }
   .image-preview-item img { width: 100%; height: 100%; object-fit: cover; }
   .image-preview-item .remove-img {
-    position: absolute; top: 2px; right: 2px; background: rgba(0,0,0,0.6); color: #fff;
-    border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 14px;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    position: absolute; top: 4px; right: 4px;
+    background: rgba(192, 57, 43, 0.9); color: #fff;
+    border: none; border-radius: 50%; width: 22px; height: 22px;
+    font-size: 16px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: background 0.2s;
   }
+  .image-preview-item .remove-img:hover { background: #c0392b; }
+  
   ::-webkit-scrollbar { width: 0; height: 0; }
 </style>
 </head>
@@ -339,7 +397,11 @@
         <input type="text" id="admin-prod-sizes" class="form-input" placeholder="Размеры (через запятую: S, M, L)" />
         
         <label class="form-label">Фотографии товара (до 10 шт.)</label>
-        <input type="file" id="admin-prod-images" class="form-input" multiple accept="image/*" />
+        <label for="admin-prod-images" class="custom-file-upload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Нажмите, чтобы выбрать фото</span>
+        </label>
+        <input type="file" id="admin-prod-images" multiple accept="image/*" />
         <div id="image-preview" class="image-preview-container"></div>
         
         <select id="admin-prod-status" class="form-input">
@@ -523,8 +585,6 @@ async function loadProductsFromSheet() {
     if (rows.length < 2) throw new Error("Таблица пуста");
     const headers = rows[0].map(normalizeHeader);
     
-    console.log("Заголовки таблицы:", headers);
-    
     const idx = {
       name: findIdx(headers, ["название", "name", "товар"]),
       category: findIdx(headers, ["категория", "category", "тип", "вид"]),
@@ -535,8 +595,6 @@ async function loadProductsFromSheet() {
       status: findIdx(headers, ["статус", "status", "наличие"]),
       color: findIdx(headers, ["цвет", "color"])
     };
-    
-    console.log("Индексы колонок:", idx);
 
     const parsed = [];
     for (let i = 1; i < rows.length; i++) {
@@ -571,9 +629,6 @@ async function loadProductsFromSheet() {
         source: "sheet" 
       });
     }
-    
-    console.log("Загружено товаров:", parsed.length);
-    console.log("Категории:", [...new Set(parsed.map(p => p.category))]);
     
     if (parsed.length === 0) throw new Error("Не удалось распознать товары");
     products = parsed; dataLoaded = true; fillCategories(); renderCatalog();
@@ -623,9 +678,6 @@ function fillCategories() {
   const sel = document.getElementById("category-select"); 
   const current = state.category;
   const cats = [...new Set(products.map(p => p.category).filter(c => c && c !== "Без категории"))].sort();
-  
-  console.log("Категории для фильтра:", cats);
-  
   sel.innerHTML = '<option value="all">Все категории</option>' + cats.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("");
   if (cats.includes(current)) sel.value = current; else sel.value = "all";
 }
@@ -1121,12 +1173,6 @@ adminAddForm.addEventListener("submit", async (e) => {
   btn.disabled = true; btn.textContent = "Загрузка фото и добавление...";
   
   const category = document.getElementById("admin-prod-category").value.trim();
-  
-  console.log("Отправка товара:", {
-    name: document.getElementById("admin-prod-name").value.trim(),
-    category: category,
-    imagesCount: selectedImagesBase64.length
-  });
   
   const payload = {
     action: "add_product",
