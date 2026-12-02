@@ -98,49 +98,17 @@
   .btn-link { background: none; border: none; color: var(--accent); font-weight: 500; font-size: 14px; cursor: pointer; padding: 6px 0; }
   .detail-header { display: flex; align-items: center; padding: 10px 0; gap: 10px; }
   .back-btn { background: none; border: none; color: var(--accent); font-size: 15px; font-weight: 500; cursor: pointer; padding: 6px 4px; display: flex; align-items: center; gap: 4px; }
-  
-  /* 🔥 Стили для карусели фото */
   .detail-img-carousel {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: #f5f5f5;
-    margin-bottom: 16px;
-    position: relative;
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
+    width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius); overflow: hidden;
+    background: #f5f5f5; margin-bottom: 16px; position: relative;
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
   }
   .detail-img-carousel::-webkit-scrollbar { display: none; }
-  .carousel-item {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    position: relative;
-  }
+  .carousel-item { flex: 0 0 100%; scroll-snap-align: center; width: 100%; aspect-ratio: 1 / 1; position: relative; }
   .carousel-item img, .carousel-item svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .carousel-dots {
-    position: absolute;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 6px;
-    z-index: 5;
-  }
-  .carousel-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.5);
-    border: 1px solid rgba(0,0,0,0.2);
-  }
+  .carousel-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+  .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); border: 1px solid rgba(0,0,0,0.2); }
   .carousel-dot.active { background: #fff; transform: scale(1.2); }
-
   .detail-title { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
   .detail-price { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
   .detail-desc { color: var(--text); font-size: 14px; line-height: 1.6; margin: 0 0 18px; white-space: pre-line; }
@@ -233,8 +201,6 @@
   .refresh-statuses-btn { background: var(--badge-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
   .refresh-statuses-btn:active { background: var(--border); }
   .refresh-statuses-btn svg { width: 14px; height: 14px; }
-  
-  /* Превью фото в админке */
   .image-preview-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .image-preview-item { width: 60px; height: 60px; border-radius: 8px; overflow: hidden; position: relative; border: 1px solid var(--border); }
   .image-preview-item img { width: 100%; height: 100%; object-fit: cover; }
@@ -372,7 +338,6 @@
         </div>
         <input type="text" id="admin-prod-sizes" class="form-input" placeholder="Размеры (через запятую: S, M, L)" />
         
-        <!-- 🔥 ЗАГРУЗКА ФОТО -->
         <label class="form-label">Фотографии товара (до 10 шт.)</label>
         <input type="file" id="admin-prod-images" class="form-input" multiple accept="image/*" />
         <div id="image-preview" class="image-preview-container"></div>
@@ -450,7 +415,7 @@ const STORE_CONFIG = {
 const STORAGE_PREFIX = "mishani_";
 let currentUser = null;
 let isAdmin = false;
-let selectedImagesBase64 = []; // 🔥 Хранилище для фото перед отправкой
+let selectedImagesBase64 = [];
 
 function applyStoreConfig() {
   document.title = STORE_CONFIG.name;
@@ -557,9 +522,12 @@ async function loadProductsFromSheet() {
     const rows = parseCSV(text);
     if (rows.length < 2) throw new Error("Таблица пуста");
     const headers = rows[0].map(normalizeHeader);
+    
+    console.log("Заголовки таблицы:", headers);
+    
     const idx = {
       name: findIdx(headers, ["название", "name", "товар"]),
-      category: findIdx(headers, ["категория", "category", "тип"]),
+      category: findIdx(headers, ["категория", "category", "тип", "вид"]),
       price: findIdx(headers, ["цена", "price", "стоимость"]),
       sizes: findIdx(headers, ["размеры", "sizes", "размер"]),
       description: findIdx(headers, ["описание", "description", "descr"]),
@@ -567,6 +535,8 @@ async function loadProductsFromSheet() {
       status: findIdx(headers, ["статус", "status", "наличие"]),
       color: findIdx(headers, ["цвет", "color"])
     };
+    
+    console.log("Индексы колонок:", idx);
 
     const parsed = [];
     for (let i = 1; i < rows.length; i++) {
@@ -580,15 +550,31 @@ async function loadProductsFromSheet() {
       const sizes = sizesRaw.split(/[;,\n]/).map(s => s.trim()).filter(Boolean);
       const description = (r[idx.description] || "").trim();
       
-      // 🔥 Поддержка нескольких фото (через запятую)
       const imageRaw = (r[idx.image] || "").trim();
       const imageUrls = imageRaw ? imageRaw.split(',').map(url => url.trim()).filter(url => url !== "") : [];
+      
+      const category = (r[idx.category] || "").trim();
       
       const colorRaw = (r[idx.color] || "").trim();
       const color = /^#?[0-9a-f]{3,6}$/i.test(colorRaw) ? (colorRaw.startsWith("#") ? colorRaw : "#" + colorRaw) : randomColor(name);
 
-      parsed.push({ id: i + 1, name, category: (r[idx.category] || "Без категории").trim(), price, sizes: sizes.length ? sizes : ["—"], description, imageUrls, status: (r[idx.status] || "В наличии").trim(), color, source: "sheet" });
+      parsed.push({ 
+        id: i + 1, 
+        name, 
+        category: category || "Без категории", 
+        price, 
+        sizes: sizes.length ? sizes : ["—"], 
+        description, 
+        imageUrls, 
+        status: (r[idx.status] || "В наличии").trim(), 
+        color, 
+        source: "sheet" 
+      });
     }
+    
+    console.log("Загружено товаров:", parsed.length);
+    console.log("Категории:", [...new Set(parsed.map(p => p.category))]);
+    
     if (parsed.length === 0) throw new Error("Не удалось распознать товары");
     products = parsed; dataLoaded = true; fillCategories(); renderCatalog();
   } catch (err) {
@@ -636,7 +622,10 @@ function heartSVG() { return '<svg viewBox="0 0 24 24" fill="none" stroke="curre
 function fillCategories() {
   const sel = document.getElementById("category-select"); 
   const current = state.category;
-  const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort();
+  const cats = [...new Set(products.map(p => p.category).filter(c => c && c !== "Без категории"))].sort();
+  
+  console.log("Категории для фильтра:", cats);
+  
   sel.innerHTML = '<option value="all">Все категории</option>' + cats.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("");
   if (cats.includes(current)) sel.value = current; else sel.value = "all";
 }
@@ -777,8 +766,6 @@ function renderOrderDetail(order) {
   const container = document.getElementById("order-detail-content");
   const badgeClass = getStatusBadgeClass(order.status);
   
-  // 🔥 КНОПКА "НАПИСАТЬ КЛИЕНТУ" УДАЛЕНА ПО ЗАПРОСУ
-  
   container.innerHTML = 
     '<div class="detail-header"><button class="back-btn" id="back-to-orders-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg> Назад к заказам</button></div>' +
     '<h1 class="detail-title">Заказ №' + escapeHtml(order.id) + '</h1>' +
@@ -822,7 +809,6 @@ function openDetail(id) {
   switchScreen("detail", false);
 }
 
-// 🔥 РЕНДЕР ДЕТАЛЕЙ С КАРУСЕЛЬЮ ФОТО
 function renderDetail() {
   const p = products.find(x => x.id === state.detailId);
   if (!p) return;
@@ -845,12 +831,11 @@ function renderDetail() {
     sizesHTML = '<div class="sizes-label">Размер</div><div class="sizes"><span class="size-chip active" style="cursor: default;">' + escapeHtml(p.sizes[0]) + '</span></div>';
   }
 
-  // 🔥 Генерация карусели
   const urls = p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls : [];
   let carouselHTML = '';
   if (urls.length > 0) {
     carouselHTML = '<div class="detail-img-carousel" id="detail-carousel">';
-    urls.forEach((url, index) => {
+    urls.forEach((url) => {
       carouselHTML += '<div class="carousel-item"><img src="' + escapeHtml(url) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'"/></div>';
     });
     carouselHTML += '<div class="carousel-dots">';
@@ -880,7 +865,6 @@ function renderDetail() {
   document.getElementById("back-btn").addEventListener("click", () => switchScreen("catalog"));
   document.getElementById("contact-manager-detail-btn").addEventListener("click", openManagerChat);
 
-  // 🔥 Логика точек карусели
   const carousel = document.getElementById("detail-carousel");
   if (carousel) {
     carousel.addEventListener("scroll", () => {
@@ -1067,7 +1051,6 @@ function renderAdminProductList() {
   });
 }
 
-// 🔥 ЛОГИКА ЗАГРУЗКИ И ПРЕВЬЮ ФОТО В АДМИНКЕ
 const imageInput = document.getElementById("admin-prod-images");
 const previewContainer = document.getElementById("image-preview");
 
@@ -1080,15 +1063,12 @@ imageInput.addEventListener("change", async (e) => {
 
   for (const file of files) {
     if (selectedImagesBase64.length >= 10) break;
-    
-    // Сжимаем изображение перед конвертацией в Base64 для экономии места и времени
     const compressedBase64 = await compressImage(file);
     if (compressedBase64) {
       selectedImagesBase64.push(compressedBase64);
       renderImagePreview();
     }
   }
-  // Сбрасываем input, чтобы можно было выбрать те же файлы снова если нужно
   imageInput.value = "";
 });
 
@@ -1122,14 +1102,13 @@ function compressImage(file) {
       img.src = event.target.result;
       img.onload = () => {
         const canvas = document.createElement("canvas");
-        const MAX_WIDTH = 800;
+        const MAX_WIDTH = 600;
         const scaleSize = MAX_WIDTH / img.width;
         canvas.width = MAX_WIDTH;
         canvas.height = img.height * scaleSize;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        // Сжимаем в JPEG с качеством 0.7
-        resolve(canvas.toDataURL("image/jpeg", 0.7));
+        resolve(canvas.toDataURL("image/jpeg", 0.6));
       };
     };
     reader.onerror = () => resolve(null);
@@ -1141,13 +1120,21 @@ adminAddForm.addEventListener("submit", async (e) => {
   const btn = adminAddForm.querySelector("button[type='submit']");
   btn.disabled = true; btn.textContent = "Загрузка фото и добавление...";
   
+  const category = document.getElementById("admin-prod-category").value.trim();
+  
+  console.log("Отправка товара:", {
+    name: document.getElementById("admin-prod-name").value.trim(),
+    category: category,
+    imagesCount: selectedImagesBase64.length
+  });
+  
   const payload = {
     action: "add_product",
     name: document.getElementById("admin-prod-name").value.trim(),
-    category: document.getElementById("admin-prod-category").value.trim(),
+    category: category,
     price: parseInt(document.getElementById("admin-prod-price").value) || 0,
     sizes: document.getElementById("admin-prod-sizes").value.trim(),
-    imagesBase64: selectedImagesBase64, // 🔥 Отправляем массив фото
+    imagesBase64: selectedImagesBase64,
     status: document.getElementById("admin-prod-status").value,
     description: document.getElementById("admin-prod-desc").value.trim(),
     color: randomColor(document.getElementById("admin-prod-name").value.trim())
@@ -1163,7 +1150,7 @@ adminAddForm.addEventListener("submit", async (e) => {
       selectedImagesBase64 = [];
       renderImagePreview();
       await loadProductsFromSheet();
-      fillCategories(); // 🔥 Гарантируем обновление категорий
+      fillCategories();
       renderAdminProductList();
     } else alert("Ошибка: " + result.message);
   } catch (err) { alert("Ошибка сети: " + err.message); }
