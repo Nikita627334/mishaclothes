@@ -98,19 +98,36 @@
   .btn-link { background: none; border: none; color: var(--accent); font-weight: 500; font-size: 14px; cursor: pointer; padding: 6px 0; }
   .detail-header { display: flex; align-items: center; padding: 10px 0; gap: 10px; }
   .back-btn { background: none; border: none; color: var(--accent); font-size: 15px; font-weight: 500; cursor: pointer; padding: 6px 4px; display: flex; align-items: center; gap: 4px; }
+  
+  /* 🔥 ОБЁРТКА КАРУСЕЛИ — точки теперь вне прокручиваемой области */
+  .carousel-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #f5f5f5;
+    margin-bottom: 16px;
+  }
+  @media (prefers-color-scheme: dark) { .carousel-container { background: #262628; } }
+  
   .detail-img-carousel {
-    width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius); overflow: hidden;
-    background: #f5f5f5; margin-bottom: 16px; position: relative;
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+    width: 100%; height: 100%;
+    display: flex; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth; 
+    -webkit-overflow-scrolling: touch;
   }
   .detail-img-carousel::-webkit-scrollbar { display: none; }
-  .carousel-item { flex: 0 0 100%; scroll-snap-align: center; width: 100%; aspect-ratio: 1 / 1; position: relative; }
+  .carousel-item { flex: 0 0 100%; scroll-snap-align: center; width: 100%; height: 100%; }
   .carousel-item img, .carousel-item svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  
+  /* 🔥 ТОЧКИ ТЕПЕРЬ ВНЕ КАРУСЕЛИ — не прокручиваются */
   .carousel-dots {
     position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
     display: flex; gap: 8px; z-index: 5;
     background: rgba(0, 0, 0, 0.35); padding: 6px 12px; border-radius: 20px;
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    pointer-events: none;
   }
   .carousel-dot {
     width: 8px; height: 8px; border-radius: 50%;
@@ -121,6 +138,7 @@
     width: 24px; border-radius: 10px;
     background: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   }
+
   .detail-title { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
   .detail-price { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
   .detail-desc { color: var(--text); font-size: 14px; line-height: 1.6; margin: 0 0 18px; white-space: pre-line; }
@@ -317,7 +335,7 @@
         </div>
       </div>
       <button class="btn-contact" id="payment-contact-manager-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         Есть вопросы? Написать менеджеру
       </button>
       <div class="payment-actions">
@@ -877,20 +895,25 @@ function renderDetail() {
     sizesHTML = '<div class="sizes-label">Размер</div><div class="sizes"><span class="size-chip active" style="cursor: default;">' + escapeHtml(p.sizes[0]) + '</span></div>';
   }
 
+  // 🔥 ИСПРАВЛЕНИЕ: Точки вынесены в отдельный контейнер .carousel-container
   const urls = p.imageUrls && p.imageUrls.length > 0 ? p.imageUrls : [];
   let carouselHTML = '';
   if (urls.length > 0) {
-    carouselHTML = '<div class="detail-img-carousel" id="detail-carousel">';
+    carouselHTML = '<div class="carousel-container">';
+    carouselHTML += '<div class="detail-img-carousel" id="detail-carousel">';
     urls.forEach((url) => {
       carouselHTML += '<div class="carousel-item"><img src="' + escapeHtml(url) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'"/></div>';
     });
-    carouselHTML += '<div class="carousel-dots">';
+    carouselHTML += '</div>'; // закрываем карусель
+    // 🔥 Точки теперь ВНЕ прокручиваемой карусели
+    carouselHTML += '<div class="carousel-dots" id="carousel-dots">';
     urls.forEach((_, index) => {
       carouselHTML += '<div class="carousel-dot ' + (index === 0 ? 'active' : '') + '" data-index="' + index + '"></div>';
     });
-    carouselHTML += '</div></div>';
+    carouselHTML += '</div>'; // закрываем точки
+    carouselHTML += '</div>'; // закрываем carousel-container
   } else {
-    carouselHTML = '<div class="detail-img-carousel"><div class="carousel-item"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="' + (p.color || "#e5e5e5") + '"/></svg></div></div>';
+    carouselHTML = '<div class="carousel-container"><div class="detail-img-carousel"><div class="carousel-item"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="' + (p.color || "#e5e5e5") + '"/></svg></div></div></div>';
   }
 
   container.innerHTML = 
@@ -911,10 +934,11 @@ function renderDetail() {
   document.getElementById("back-btn").addEventListener("click", () => switchScreen("catalog"));
   document.getElementById("contact-manager-detail-btn").addEventListener("click", openManagerChat);
 
-  // 🔥 ИСПРАВЛЕНИЕ: Надёжное переключение точек через scroll event
+  // 🔥 ИСПРАВЛЕНИЕ: Слушаем scroll у карусели, а точки обновляем отдельно
   const carousel = document.getElementById("detail-carousel");
-  if (carousel && urls.length > 0) {
-    const dots = carousel.querySelectorAll(".carousel-dot");
+  const dotsContainer = document.getElementById("carousel-dots");
+  if (carousel && dotsContainer && urls.length > 0) {
+    const dots = dotsContainer.querySelectorAll(".carousel-dot");
     let ticking = false;
     
     const updateActiveDot = () => {
